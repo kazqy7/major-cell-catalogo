@@ -14,6 +14,7 @@ import { Reviews } from "@/components/Reviews";
 import { StoreFaq } from "@/components/StoreFaq";
 import { STORE_PLACE } from "@/config/store";
 import { faqJsonLd } from "@/lib/faq";
+import { productPhotoUrl } from "@/lib/product-photo";
 import { ldScript } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
@@ -33,14 +34,13 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-const official = (path: string) => `/api/public/product-image/${encodeURIComponent(path)}`;
 // Category photos: official manufacturer images. Seminovos keeps its existing photo until a real one is supplied.
 const IMGS = {
-  iphone_novo: official("official/g-17pm-cosmicorange-1.jpg"),
+  iphone_novo: productPhotoUrl("official/g-17pm-cosmicorange-1.jpg"),
   iphone_seminovo: catSemi,
-  xiaomi: official("official/mfr-redmi-note-15-pro-5g.jpg"),
+  xiaomi: productPhotoUrl("official/mfr-redmi-note-15-pro-5g.jpg"),
 } as const;
-const LAUNCH_IMG = official("official/g-iphone18pro-burgundy.jpg");
+const LAUNCH_IMG = productPhotoUrl("official/g-iphone18pro-burgundy.jpg");
 
 function Home() {
   const { data } = useSuspenseQuery(productsQuery());

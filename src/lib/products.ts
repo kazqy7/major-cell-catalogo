@@ -1,3 +1,4 @@
+import { productPhotoUrl as imageUrl } from "./product-photo";
 import { queryOptions } from "@tanstack/react-query";
 import type { Database } from "@/integrations/supabase/types";
 
@@ -22,13 +23,6 @@ export const BUCKET = "product-images";
 
 // O cliente do banco é pesado e os dados da primeira tela já vêm do servidor, então ele só baixa quando for usado.
 const db = () => import("@/integrations/supabase/client").then((m) => m.supabase);
-
-// Product photos are served through a same-origin public endpoint that only
-// exposes the "official/" folder of the private bucket, so no public read
-// policy is needed on storage.
-function imageUrl(path: string): string {
-  return `/api/public/product-image/${encodeURIComponent(path)}`;
-}
 
 function withUrls(products: Product[]): ProductWithUrls[] {
   return products.map((p) => ({

@@ -1,3 +1,4 @@
+import { productPhotoUrl } from "./product-photo";
 import { ADDRESS, GOOGLE_REVIEWS, HOURS, POLICIES, STORE, STORE_PLACE } from "@/config/store";
 import type { ProductWithUrls } from "@/lib/products";
 
@@ -10,7 +11,7 @@ import type { ProductWithUrls } from "@/lib/products";
 export const absUrl = (path: string) => (/^https?:\/\//.test(path) ? path : `${STORE.siteUrl}${path.startsWith("/") ? "" : "/"}${path}`);
 
 /** Foto padrão das prévias de link: foto oficial de um iPhone da loja. */
-export const DEFAULT_SHARE_IMAGE = absUrl(`/api/public/product-image/${encodeURIComponent("official/g-17pm-cosmicorange-1.jpg")}`);
+export const DEFAULT_SHARE_IMAGE = productPhotoUrl("official/g-17pm-cosmicorange-1.jpg");
 
 const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
