@@ -43,6 +43,21 @@ export const Route = createFileRoute("/api/public/product-image/$path")({
         const cacheKey = new Request(`${origin}${pathname}?v=2`);
         const hit = await edge?.match(cacheKey).catch(() => undefined);
         if (hit) return hit;
+        // O catálogo da Cloudflare também pode usar a rota pública de fotos da loja
+        // sem precisar de uma chave administrativa para ler o armazenamento.
+        if (!process.env.SUPABASE_SERVICE_ROLE_KEY && new URL(origin).hostname.endsWith(".pages.dev")) {
+          const source = new URL("/api/public/product-image/" + encodeURIComponent(path), "https://major-cell-catalogo.lovable.app");
+          const photo = await fetch(source, { redirect: "error" });
+          const contentType = photo.headers.get("Content-Type") ?? "";
+          if (!photo.ok || !contentType.startsWith("image/")) {
+            return new Response("Photo unavailable", { status: photo.status === 404 ? 404 : 502 });
+          }
+          const response = new Response(photo.body, {
+            headers: { "Content-Type": contentType, "Cache-Control": "public, max-age=2592000" },
+          });
+          await edge?.put(cacheKey, response.clone()).catch(() => undefined);
+          return response;
+        }
         const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
         const { data, error } = await supabaseAdmin.storage
           .from("product-images")

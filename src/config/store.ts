@@ -18,7 +18,7 @@ export const STORE = {
   name: "Major Cell",
   WHATSAPP_NUMBER: "5538988063088",
   /** Endereço do site no ar, sem barra no fim. Troque aqui se a loja passar a usar um domínio próprio. */
-  siteUrl: "https://major-cell-catalogo.lovable.app",
+  siteUrl: "https://majorcell.pages.dev",
   /** Só o nome de usuário, sem @. Ex.: "majorcell". Vazio esconde o botão do Instagram. */
   instagram: "_major_cell_",
   /** Endereço completo numa linha, montado a partir de ADDRESS. */
