@@ -4,7 +4,8 @@ import { Eye, MessageCircle } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
 import { RepairExplode, hasRepairPart, showRepairPart } from "@/components/RepairExplode";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
-import { STORE_PLACE } from "@/config/store";
+import { ADDRESS, STORE_PLACE } from "@/config/store";
+import { absUrl } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 import {
   REPAIR_SERVICES,
@@ -17,7 +18,7 @@ import {
 export const Route = createFileRoute("/assistencia")({
   head: () => ({
     meta: [
-      { title: `Assistência Técnica em ${STORE_PLACE} | Major Cell` },
+      { title: `Assistência técnica de celulares em ${STORE_PLACE} | Major Cell` },
       {
         name: "description",
         content:
@@ -31,6 +32,7 @@ export const Route = createFileRoute("/assistencia")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
+    links: [{ rel: "canonical", href: absUrl("/assistencia") }],
   }),
   component: Assistencia,
 });
@@ -77,8 +79,8 @@ function Assistencia() {
   return (
     <>
       <PageHeader
-        title="Assistência Técnica Major Cell"
-        subtitle="Seu celular precisa de reparo? Entre em contato com a Major Cell e solicite uma avaliação para o seu aparelho."
+        title={`Assistência técnica de celulares em ${ADDRESS.city}`}
+        subtitle={`A Major Cell fica no bairro ${ADDRESS.neighborhood}. Informe pelo WhatsApp o modelo e o defeito do aparelho para solicitar uma avaliação.`}
       />
       <div className="flex justify-center px-5">
         <WhatsAppButton

@@ -12,7 +12,7 @@ import { StoreVisit } from "@/components/StoreVisit";
 import { TrustStrip } from "@/components/TrustStrip";
 import { Reviews } from "@/components/Reviews";
 import { StoreFaq } from "@/components/StoreFaq";
-import { STORE_PLACE } from "@/config/store";
+import { ADDRESS, STORE_PLACE } from "@/config/store";
 import { faqJsonLd } from "@/lib/faq";
 import { productPhotoUrl } from "@/lib/product-photo";
 import { absUrl, ldScript } from "@/lib/seo";
@@ -107,10 +107,10 @@ function Home() {
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
           <div className="text-center lg:text-left">
             <h1 className="text-balance text-5xl font-semibold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
-              Seu próximo iPhone está aqui.
+              Loja de celulares em {ADDRESS.city}
             </h1>
             <p className="mx-auto mt-5 max-w-lg text-lg text-muted-foreground md:text-xl lg:mx-0">
-              iPhones novos, seminovos revisados e Xiaomi em {STORE_PLACE}, com atendimento direto pelo WhatsApp.
+              Na Major Cell, no bairro {ADDRESS.neighborhood}, você encontra iPhones novos, seminovos revisados e Xiaomi, além de assistência técnica para celulares.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
               <Link to="/catalogo" className="rounded-full bg-gold px-7 py-3.5 text-base font-semibold text-primary-foreground">
