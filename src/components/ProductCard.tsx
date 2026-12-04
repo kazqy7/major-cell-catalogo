@@ -96,8 +96,15 @@ export function ProductCard({ p }: { p: ProductWithUrls }) {
           <p className="h-4 text-[11px] text-muted-foreground" aria-live="polite">{sel != null ? photoColors[sel]?.name : ""}</p>
         </div>
       )}
-      <p className={`${shown.length ? "mt-2 sm:mt-3" : "mt-3 sm:mt-6"} text-base font-medium sm:text-lg`}>
-        {soon ? <span className="text-sm text-muted-foreground">Preço a consultar</span> : price ?? <span className="text-sm text-muted-foreground">Consulte disponibilidade</span>}
+      <p className={`${shown.length ? "mt-2 sm:mt-3" : "mt-3 sm:mt-6"} flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1 text-base font-medium sm:text-lg`}>
+        <span className={soon || !price ? "text-sm text-muted-foreground" : undefined}>
+          {soon ? "Preço a consultar" : price ?? "Consulte disponibilidade"}
+        </span>
+        {p.category === "iphone_seminovo" && p.battery_health != null && (
+          <span className="whitespace-nowrap text-xs font-medium tabular-nums text-muted-foreground sm:text-sm">
+            Bateria {p.battery_health}%
+          </span>
+        )}
       </p>
       <div className="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 whitespace-nowrap text-[13px] sm:mt-4 sm:gap-y-3 sm:text-sm">
         <Link to="/produto/$id" params={{ id: p.id }} aria-label={`${hasColors ? "Escolher cor" : "Ver detalhes"}: ${label}`} className="w-full rounded-full bg-gold px-3 py-2 font-semibold text-primary-foreground sm:w-auto sm:px-5">
