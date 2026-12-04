@@ -57,6 +57,7 @@ export const POLICIES = {
 export const HOURS: { days: number[]; open: string; close: string }[] = [
   { days: [1, 2, 3, 4, 5], open: "08:30", close: "18:30" },
   { days: [6], open: "08:30", close: "12:30" },
+  { days: [0], open: "08:30", close: "12:00" },
 ];
 
 /**
