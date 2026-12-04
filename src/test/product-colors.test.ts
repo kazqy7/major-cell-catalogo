@@ -17,12 +17,13 @@ describe("cores dos produtos", () => {
     expect(msg).toContain("💰 Preço: R$\u00a04.799,99");
     expect(msg).toContain("Aguardo seu retorno!");
   });
-  it("seminovo é identificado e a oferta ativa define o preço da mensagem", () => {
+  it("consulta de seminovo inclui a bateria da unidade e o preço da oferta ativa", () => {
     const msg = productMessage({
       name: "iPhone 11", model: null, storage: "64 GB", color: null, price: 1250, description: null, ram: null,
-      category: "iphone_seminovo", offer_active: true, offer_price: 999, offer_ends_at: null,
+      category: "iphone_seminovo", battery_health: 85, offer_active: true, offer_price: 999, offer_ends_at: null,
     });
     expect(msg).toContain("📱 iPhone 11 (Seminovo)");
+    expect(msg).toContain("🔋 Saúde da bateria: 85%");
     expect(msg).toContain("💰 Preço: R$\u00a0999,00");
   });
   it("campos vazios não aparecem na mensagem", () => {
@@ -30,5 +31,6 @@ describe("cores dos produtos", () => {
     expect(msg).not.toContain("💾");
     expect(msg).not.toContain("🎨");
     expect(msg).not.toContain("💰");
+    expect(msg).not.toContain("🔋");
   });
 });

@@ -117,6 +117,7 @@ export const waDeviceMessage = (d: {
   seminovo?: boolean;
   storage?: string | null;
   color?: string | null;
+  batteryHealth?: number | null;
   price?: number | null;
 }) => {
   const lines: (string | null)[] = [
@@ -125,6 +126,7 @@ export const waDeviceMessage = (d: {
     `📱 ${d.name}${d.seminovo ? " (Seminovo)" : ""}`,
     d.storage ? `💾 Armazenamento: ${d.storage}` : null,
     d.color ? `🎨 Cor: ${d.color}` : null,
+    d.batteryHealth != null ? `🔋 Saúde da bateria: ${d.batteryHealth}%` : null,
     d.price != null ? `💰 Preço: ${formatPrice(d.price)}` : null,
     "",
     "Tenho interesse em comprar e gostaria de conhecer as condições de pagamento e a disponibilidade.",
@@ -138,7 +140,7 @@ export const waDeviceMessage = (d: {
 
 export const productMessage = (
   p: Pick<Product, "name" | "model" | "storage" | "color" | "price" | "description" | "ram"> &
-    Partial<Pick<Product, "category" | "offer_active" | "offer_price" | "offer_ends_at">>,
+    Partial<Pick<Product, "category" | "battery_health" | "offer_active" | "offer_price" | "offer_ends_at">>,
   chosenColor?: string | null,
 ) => {
   const offerLive =
@@ -150,6 +152,7 @@ export const productMessage = (
     seminovo: p.category === "iphone_seminovo",
     storage: p.storage,
     color: chosenColor ?? p.color,
+    batteryHealth: p.category === "iphone_seminovo" ? p.battery_health : null,
     price: offerLive && p.offer_price != null ? p.offer_price : p.price,
   });
 };

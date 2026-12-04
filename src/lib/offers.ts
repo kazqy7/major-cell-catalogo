@@ -10,7 +10,13 @@ export function isOfferLive(p: OfferFields, now: Date = new Date()): boolean {
 }
 
 export function offerMessage(
-  p: Pick<Product, "name" | "model" | "storage" | "ram" | "offer_price">,
+  p: Pick<Product, "name" | "model" | "storage" | "ram" | "offer_price"> &
+    Partial<Pick<Product, "category" | "battery_health">>,
 ): string {
-  return waDeviceMessage({ name: p.name, storage: p.storage, price: p.offer_price });
+  return waDeviceMessage({
+    name: p.name,
+    storage: p.storage,
+    batteryHealth: p.category === "iphone_seminovo" ? p.battery_health : null,
+    price: p.offer_price,
+  });
 }
