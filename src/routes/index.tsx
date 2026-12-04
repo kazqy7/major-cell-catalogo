@@ -107,10 +107,10 @@ function Home() {
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
           <div className="text-center lg:text-left">
             <h1 className="text-balance text-5xl font-semibold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
-              Loja de celulares em {ADDRESS.city}
+              Seu próximo celular está aqui.
             </h1>
             <p className="mx-auto mt-5 max-w-lg text-lg text-muted-foreground md:text-xl lg:mx-0">
-              Na Major Cell, no bairro {ADDRESS.neighborhood}, você encontra iPhones novos, seminovos revisados e Xiaomi, além de assistência técnica para celulares.
+              Compare iPhones novos, seminovos revisados e modelos Xiaomi. Fale com a gente pelo WhatsApp ou visite a Major Cell no {ADDRESS.neighborhood}, em {ADDRESS.city}.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
               <Link to="/catalogo" className="rounded-full bg-gold px-7 py-3.5 text-base font-semibold text-primary-foreground">
