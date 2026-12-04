@@ -15,7 +15,7 @@ import { StoreFaq } from "@/components/StoreFaq";
 import { STORE_PLACE } from "@/config/store";
 import { faqJsonLd } from "@/lib/faq";
 import { productPhotoUrl } from "@/lib/product-photo";
-import { ldScript } from "@/lib/seo";
+import { absUrl, ldScript } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -27,6 +27,7 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
+    links: [{ rel: "canonical", href: absUrl("/") }],
     scripts: [ldScript(faqJsonLd())],
   }),
   loader: ({ context }) => Promise.all([context.queryClient.ensureQueryData(productsQuery()), context.queryClient.ensureQueryData(comingSoonQuery())]),
