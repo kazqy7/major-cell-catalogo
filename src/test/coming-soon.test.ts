@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { comingSoonMessage, isComingSoon } from "@/lib/products";
+import { comingSoonMessage, isComingSoon, restockMessage } from "@/lib/products";
 
 describe("lançamentos em breve", () => {
   it("status em_breve é identificado como lançamento", () => {
@@ -11,5 +11,12 @@ describe("lançamentos em breve", () => {
     expect(m).toContain("iPhone 18 Pro");
     expect(m).toContain("Burgundy");
     expect(m).not.toMatch(/R\$|disponível\?/);
+  });
+
+  it("aviso de esgotado leva modelo, armazenamento e cor", () => {
+    expect(restockMessage({ name: "iPhone 15", storage: "128 GB" }, "Rosa")).toBe(
+      "Olá! Quero ser avisado(a) quando o iPhone 15 128 GB na cor Rosa chegar na Major Cell.",
+    );
+    expect(restockMessage({ name: "iPhone 15", storage: null })).not.toContain("null");
   });
 });

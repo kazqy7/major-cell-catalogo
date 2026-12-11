@@ -37,6 +37,10 @@ export const isComingSoon = (p: Pick<Product, "status">) => p.status === "em_bre
 export const comingSoonMessage = (p: Pick<Product, "name">, color?: string | null) =>
   `Olá! Gostaria de saber sobre o lançamento ${p.name}${color ? ` na cor ${color}` : ""}. Vocês terão esse modelo? Qual será o preço?`;
 
+/** Esgotado: a pessoa pede para ser avisada; a loja guarda a conversa no WhatsApp com a etiqueta que quiser. */
+export const restockMessage = (p: Pick<Product, "name" | "storage">, color?: string | null) =>
+  `Olá! Quero ser avisado(a) quando o ${p.name}${p.storage ? ` ${p.storage}` : ""}${color ? ` na cor ${color}` : ""} chegar na Major Cell.`;
+
 /** Coming-soon launches: shown separately, never counted as stock. */
 export const comingSoonQuery = () =>
   queryOptions({

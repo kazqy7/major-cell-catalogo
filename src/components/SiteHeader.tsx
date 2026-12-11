@@ -30,7 +30,7 @@ const NAV_DESKTOP = [
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-40 bg-background">
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-background/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl backdrop-saturate-150 supports-[backdrop-filter]:bg-background/55">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-6 px-5">
         <Logo />
         <nav aria-label="Principal" className="hidden items-center gap-7 lg:flex">

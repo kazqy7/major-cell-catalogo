@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Smartphone, ChevronRight, ChevronLeft } from "lucide-react";
-import { conditionLabel, formatPrice, parseColors, parsePhotoColors, productMessage, comingSoonMessage, type ProductWithUrls } from "@/lib/products";
+import { conditionLabel, formatPrice, parseColors, parsePhotoColors, productMessage, comingSoonMessage, restockMessage, type ProductWithUrls } from "@/lib/products";
 import { whatsappLink } from "@/config/store";
 import { FavoriteButton, StockBadge } from "./FavoriteButton";
 import { SwapImage } from "./SwapImage";
@@ -45,7 +45,8 @@ export function ProductCard({ p }: { p: ProductWithUrls }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [p.id]);
   const warm = () => preloadImages(photoColors.flatMap((c) => c.images.slice(0, 2)));
-  const wa = sold ? null : whatsappLink(soon ? comingSoonMessage(p, sel != null ? photoColors[sel]?.name : null) : productMessage(p));
+  const wa = whatsappLink(sold ? restockMessage(p) : soon ? comingSoonMessage(p, sel != null ? photoColors[sel]?.name : null) : productMessage(p));
+  const waLabel = sold ? "Avise-me quando chegar" : soon ? "Consultar lançamento" : "Consultar no WhatsApp";
   return (
     <article ref={card} onPointerEnter={warm} onTouchStart={warm} onFocus={warm} className="group relative flex flex-col rounded-2xl bg-card p-3 text-center sm:rounded-3xl sm:p-6 transition-transform duration-500 hover:scale-[1.01]">
       <FavoriteButton id={p.id} name={p.name} className="absolute right-1.5 top-1.5 z-10 sm:right-4 sm:top-4" />
@@ -110,9 +111,9 @@ export function ProductCard({ p }: { p: ProductWithUrls }) {
         <Link to="/produto/$id" params={{ id: p.id }} aria-label={`${hasColors ? "Escolher cor" : "Ver detalhes"}: ${label}`} className="w-full rounded-full bg-gold px-3 py-2 font-semibold text-primary-foreground sm:w-auto sm:px-5">
           {hasColors ? "Escolher cor" : "Ver detalhes"}
         </Link>
-        {(soon || !hasColors) && wa && (
-          <a href={wa} target="_blank" rel="noopener noreferrer" aria-label={`${soon ? "Consultar lançamento" : "Consultar no WhatsApp"}: ${label}`} className="inline-flex items-center text-primary hover:underline">
-            {soon ? "Consultar lançamento" : "Consultar no WhatsApp"} <ChevronRight className="h-4 w-4" />
+        {(sold || soon || !hasColors) && wa && (
+          <a href={wa} target="_blank" rel="noopener noreferrer" aria-label={`${waLabel}: ${label}`} className="inline-flex items-center text-primary hover:underline">
+            {waLabel} <ChevronRight className="h-4 w-4" />
           </a>
         )}
       </div>

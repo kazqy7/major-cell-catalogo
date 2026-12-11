@@ -3,7 +3,7 @@ import { swatchTone } from "@/lib/color-swatch";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Fragment, useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, Smartphone, X } from "lucide-react";
-import { CATEGORIES, colorImageUrl, parseColors, parsePhotoColors, categoryLabel, conditionLabel, formatPrice, productMessage, comingSoonMessage, productQuery } from "@/lib/products";
+import { CATEGORIES, colorImageUrl, parseColors, parsePhotoColors, categoryLabel, conditionLabel, formatPrice, productMessage, comingSoonMessage, productQuery, restockMessage } from "@/lib/products";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { catalogError } from "@/components/CategoryPage";
 import { FavoriteButton, StockBadge } from "@/components/FavoriteButton";
@@ -262,13 +262,13 @@ function ProductPage() {
           <div className="mt-10 rounded-3xl bg-card p-6">
             {soon ? (
               <WhatsAppButton message={comingSoonMessage(p, photoColor?.name)} className="w-full px-6 py-3.5 text-base">Consultar lançamento</WhatsAppButton>
-            ) : sold ? (
-              <WhatsAppButton variant="outline" message={`Olá! Vi que o ${p.name}${p.storage ? " " + p.storage : ""} está esgotado. Vocês terão novamente?`} className="w-full px-6 py-3.5 text-base">
-                Avisar quando chegar
+            ) : sold || (colors.length > 0 && !anyAvailable) ? (
+              <WhatsAppButton message={restockMessage(p)} className="w-full px-6 py-3.5 text-base">
+                Avise-me quando chegar
               </WhatsAppButton>
             ) : colors.length > 0 && !chosenColor ? (
               <button type="button" disabled className="w-full cursor-not-allowed rounded-full bg-secondary px-6 py-3.5 text-base text-muted-foreground">
-                {anyAvailable ? "Selecione uma cor para consultar" : "Todas as cores estão esgotadas"}
+                Selecione uma cor para consultar
               </button>
             ) : (
               <WhatsAppButton message={productMessage(p, chosenColor?.name ?? photoColor?.name)} className="w-full px-6 py-3.5 text-base" />
