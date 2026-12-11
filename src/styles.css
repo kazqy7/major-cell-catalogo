@@ -151,3 +151,14 @@
   border: 1px solid transparent;
   background-color: color-mix(in oklab, var(--color-foreground) 6%, transparent);
 }
+
+/* Abertura de Natal (src/components/NatalBar.tsx): mosaico e fileiras de desenhos deslizando no mesmo ritmo. */
+.natal-row { animation: natal-slide 60s linear infinite; }
+.natal-row-rev { animation-direction: reverse; }
+.natal-col { animation: natal-slide 36s linear infinite; }
+.natal-paused .natal-row, .natal-paused .natal-col { animation-play-state: paused; }
+@keyframes natal-slide { to { transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .natal-row, .natal-col { animation: none; }
+}

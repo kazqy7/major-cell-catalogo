@@ -15,6 +15,7 @@ import { StoreFaq } from "@/components/StoreFaq";
 import { ADDRESS, STORE_PLACE } from "@/config/store";
 import { faqJsonLd } from "@/lib/faq";
 import { photoUrl } from "@/lib/product-photo";
+import { NatalHero } from "@/components/NatalBar";
 import { absUrl, ldScript } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
@@ -102,6 +103,8 @@ function Home() {
   ] as const;
   return (
     <>
+      <NatalHero />
+
       {/* Primeira tela: um título, um botão principal e o iPhone mais novo da loja em destaque. */}
       <section className="mx-auto max-w-7xl px-5 pt-10 md:pt-16">
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
