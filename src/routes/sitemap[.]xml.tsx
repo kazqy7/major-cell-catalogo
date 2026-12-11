@@ -1,3 +1,4 @@
+import { DICAS } from "@/lib/dicas";
 import { createFileRoute } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { absUrl } from "@/lib/seo";
@@ -5,7 +6,7 @@ import { absUrl } from "@/lib/seo";
 // Mapa do site para o Google: as páginas fixas e cada aparelho à venda ou em lançamento.
 // Gerado na hora a partir do catálogo, então produtos novos entram sozinhos.
 
-const PAGES = ["/", "/catalogo", "/iphones-novos", "/iphones-seminovos", "/xiaomi", "/ofertas", "/comparar", "/troca", "/assistencia", "/sobre", "/contato", "/privacidade"];
+const PAGES = ["/", "/catalogo", "/iphones-novos", "/iphones-seminovos", "/xiaomi", "/ofertas", "/comparar", "/troca", "/assistencia", "/sobre", "/contato", "/privacidade", "/dicas", ...DICAS.map((d) => `/dicas/${d.slug}`)];
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 

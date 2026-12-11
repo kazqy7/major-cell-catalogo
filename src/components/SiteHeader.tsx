@@ -13,6 +13,7 @@ const NAV = [
   { to: "/comparar", label: "Comparar" },
   { to: "/troca", label: "Troque seu iPhone" },
   { to: "/assistencia", label: "Assistência Técnica" },
+  { to: "/dicas", label: "Dicas" },
   { to: "/favoritos", label: "Meus favoritos" },
   { to: "/sobre", label: "Sobre a loja" },
   { to: "/contato", label: "Contato" },
@@ -25,6 +26,7 @@ const NAV_DESKTOP = [
   { to: "/xiaomi", label: "Xiaomi" },
   { to: "/ofertas", label: "Ofertas" },
   { to: "/assistencia", label: "Assistência" },
+  { to: "/dicas", label: "Dicas" },
 ] as const;
 
 export function SiteHeader() {

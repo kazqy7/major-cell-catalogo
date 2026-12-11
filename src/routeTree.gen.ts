@@ -27,6 +27,8 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SobreRouteImport } from './routes/sobre'
 import { Route as TrocaRouteImport } from './routes/troca'
 import { Route as XiaomiRouteImport } from './routes/xiaomi'
+import { Route as DicasIndexRouteImport } from './routes/dicas.index'
+import { Route as DicasSlugRouteImport } from './routes/dicas.$slug'
 import { Route as ProdutoIdRouteImport } from './routes/produto.$id'
 import { Route as ApiPublicProductImagePathRouteImport } from './routes/api/public/product-image.$path'
 
@@ -120,6 +122,16 @@ const XiaomiRoute = XiaomiRouteImport.update({
   path: '/xiaomi',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DicasIndexRoute = DicasIndexRouteImport.update({
+  id: '/dicas/',
+  path: '/dicas/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DicasSlugRoute = DicasSlugRouteImport.update({
+  id: '/dicas/$slug',
+  path: '/dicas/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProdutoIdRoute = ProdutoIdRouteImport.update({
   id: '/produto/$id',
   path: '/produto/$id',
@@ -151,7 +163,9 @@ export interface FileRoutesByFullPath {
   '/sobre': typeof SobreRoute
   '/troca': typeof TrocaRoute
   '/xiaomi': typeof XiaomiRoute
+  '/dicas/$slug': typeof DicasSlugRoute
   '/produto/$id': typeof ProdutoIdRoute
+  '/dicas/': typeof DicasIndexRoute
   '/api/public/product-image/$path': typeof ApiPublicProductImagePathRoute
 }
 export interface FileRoutesByTo {
@@ -173,7 +187,9 @@ export interface FileRoutesByTo {
   '/sobre': typeof SobreRoute
   '/troca': typeof TrocaRoute
   '/xiaomi': typeof XiaomiRoute
+  '/dicas/$slug': typeof DicasSlugRoute
   '/produto/$id': typeof ProdutoIdRoute
+  '/dicas': typeof DicasIndexRoute
   '/api/public/product-image/$path': typeof ApiPublicProductImagePathRoute
 }
 export interface FileRoutesById {
@@ -196,7 +212,9 @@ export interface FileRoutesById {
   '/sobre': typeof SobreRoute
   '/troca': typeof TrocaRoute
   '/xiaomi': typeof XiaomiRoute
+  '/dicas/$slug': typeof DicasSlugRoute
   '/produto/$id': typeof ProdutoIdRoute
+  '/dicas/': typeof DicasIndexRoute
   '/api/public/product-image/$path': typeof ApiPublicProductImagePathRoute
 }
 export interface FileRouteTypes {
@@ -220,7 +238,9 @@ export interface FileRouteTypes {
     | '/sobre'
     | '/troca'
     | '/xiaomi'
+    | '/dicas/$slug'
     | '/produto/$id'
+    | '/dicas/'
     | '/api/public/product-image/$path'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -242,7 +262,9 @@ export interface FileRouteTypes {
     | '/sobre'
     | '/troca'
     | '/xiaomi'
+    | '/dicas/$slug'
     | '/produto/$id'
+    | '/dicas'
     | '/api/public/product-image/$path'
   id:
     | '__root__'
@@ -264,7 +286,9 @@ export interface FileRouteTypes {
     | '/sobre'
     | '/troca'
     | '/xiaomi'
+    | '/dicas/$slug'
     | '/produto/$id'
+    | '/dicas/'
     | '/api/public/product-image/$path'
   fileRoutesById: FileRoutesById
 }
@@ -287,7 +311,9 @@ export interface RootRouteChildren {
   SobreRoute: typeof SobreRoute
   TrocaRoute: typeof TrocaRoute
   XiaomiRoute: typeof XiaomiRoute
+  DicasSlugRoute: typeof DicasSlugRoute
   ProdutoIdRoute: typeof ProdutoIdRoute
+  DicasIndexRoute: typeof DicasIndexRoute
   ApiPublicProductImagePathRoute: typeof ApiPublicProductImagePathRoute
 }
 
@@ -419,6 +445,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof XiaomiRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dicas/': {
+      id: '/dicas/'
+      path: '/dicas'
+      fullPath: '/dicas/'
+      preLoaderRoute: typeof DicasIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dicas/$slug': {
+      id: '/dicas/$slug'
+      path: '/dicas/$slug'
+      fullPath: '/dicas/$slug'
+      preLoaderRoute: typeof DicasSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/produto/$id': {
       id: '/produto/$id'
       path: '/produto/$id'
@@ -455,7 +495,9 @@ const rootRouteChildren: RootRouteChildren = {
   SobreRoute: SobreRoute,
   TrocaRoute: TrocaRoute,
   XiaomiRoute: XiaomiRoute,
+  DicasSlugRoute: DicasSlugRoute,
   ProdutoIdRoute: ProdutoIdRoute,
+  DicasIndexRoute: DicasIndexRoute,
   ApiPublicProductImagePathRoute: ApiPublicProductImagePathRoute,
 }
 export const routeTree = rootRouteImport
