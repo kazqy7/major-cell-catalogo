@@ -117,7 +117,7 @@ export const waDeviceMessage = (d: {
   seminovo?: boolean;
   storage?: string | null;
   color?: string | null;
-  batteryHealth?: number | null;
+  batteryHealth?: number | null | undefined;
   price?: number | null;
 }) => {
   const lines: (string | null)[] = [
