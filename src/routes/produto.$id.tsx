@@ -10,6 +10,7 @@ import { FavoriteButton, StockBadge } from "@/components/FavoriteButton";
 import { InstallmentSimulator } from "@/components/InstallmentSimulator";
 import { SwapImage } from "@/components/SwapImage";
 import { preloadImages, preloadWhenIdle } from "@/lib/preload";
+import { productPhotoUrl } from "@/lib/product-photo";
 import { absUrl, breadcrumbJsonLd, DEFAULT_SHARE_IMAGE, ldScript, productJsonLd } from "@/lib/seo";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
 
@@ -38,7 +39,7 @@ export const Route = createFileRoute("/produto/$id")({
     const price = formatPrice(p.price);
     const kind = p.category === "iphone_seminovo" ? "seminovo revisado" : "novo";
     const d = `${p.name}${p.storage ? " " + p.storage : ""}, ${kind}${price ? `, por ${price}` : ""} na Major Cell, em Montes Claros. Fotos, detalhes e atendimento pelo WhatsApp.`;
-    const image = p.imageUrls[0] ? absUrl(p.imageUrls[0]) : DEFAULT_SHARE_IMAGE;
+    const image = p.images[0] ? productPhotoUrl(p.images[0]) : DEFAULT_SHARE_IMAGE; // prévia do WhatsApp: JPG original
     return {
       meta: [
         { title: t },

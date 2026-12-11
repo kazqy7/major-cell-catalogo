@@ -1,4 +1,4 @@
-import { productPhotoUrl as imageUrl } from "./product-photo";
+import { photoUrl as imageUrl } from "./product-photo";
 import { queryOptions } from "@tanstack/react-query";
 import type { Database } from "@/integrations/supabase/types";
 
