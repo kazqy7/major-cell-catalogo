@@ -11,8 +11,6 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import { SiteHeader } from "@/components/SiteHeader";
-import { NatalBar } from "@/components/NatalBar";
-import { Snow } from "@/components/Snow";
 import { SiteFooter } from "@/components/SiteFooter";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { Toaster } from "@/components/ui/sonner";
@@ -140,7 +138,6 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <div className="flex min-h-screen flex-col">
-        <NatalBar />
         <SiteHeader />
         <main className="flex-1">
           <Outlet />
@@ -148,7 +145,6 @@ function RootComponent() {
         <SiteFooter />
       </div>
       <FloatingWhatsApp />
-      <Snow />
       <Toaster theme="dark" position="top-center" />
     </QueryClientProvider>
   );

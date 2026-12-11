@@ -151,21 +151,3 @@
   border: 1px solid transparent;
   background-color: color-mix(in oklab, var(--color-foreground) 6%, transparent);
 }
-
-/* Neve de Natal (src/components/Snow.tsx). */
-.snow span {
-  position: absolute;
-  top: -12px;
-  border-radius: 9999px;
-  background: rgb(255 255 255 / 0.75);
-  animation-name: snow-fall;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-  will-change: transform;
-}
-@keyframes snow-fall {
-  to { transform: translate3d(var(--drift), 105vh, 0); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .snow { display: none; }
-}

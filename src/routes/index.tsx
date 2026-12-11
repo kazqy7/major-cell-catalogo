@@ -10,7 +10,6 @@ import { CategoryShowcase, ColorLineup, colorOptions, modelOptions, type Showcas
 import { catalogError } from "@/components/CategoryPage";
 import { StoreVisit } from "@/components/StoreVisit";
 import { TrustStrip } from "@/components/TrustStrip";
-import { NatalGifts } from "@/components/NatalBar";
 import { Reviews } from "@/components/Reviews";
 import { StoreFaq } from "@/components/StoreFaq";
 import { ADDRESS, STORE_PLACE } from "@/config/store";
@@ -104,8 +103,6 @@ function Home() {
   return (
     <>
       {/* Primeira tela: um título, um botão principal e o iPhone mais novo da loja em destaque. */}
-      <NatalGifts />
-
       <section className="mx-auto max-w-7xl px-5 pt-10 md:pt-16">
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
           <div className="text-center lg:text-left">
