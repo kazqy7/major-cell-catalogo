@@ -2,15 +2,26 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { swatchTone } from "@/lib/color-swatch";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
-import { ArrowLeft, ChevronLeft, ChevronRight, Smartphone, X } from "lucide-react";
-import { colorImageUrl, parseColors, parsePhotoColors, categoryLabel, conditionLabel, formatPrice, productMessage, comingSoonMessage, productQuery } from "@/lib/products";
+import { ChevronLeft, ChevronRight, Smartphone, X } from "lucide-react";
+import { CATEGORIES, colorImageUrl, parseColors, parsePhotoColors, categoryLabel, conditionLabel, formatPrice, productMessage, comingSoonMessage, productQuery } from "@/lib/products";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { catalogError } from "@/components/CategoryPage";
 import { FavoriteButton, StockBadge } from "@/components/FavoriteButton";
 import { InstallmentSimulator } from "@/components/InstallmentSimulator";
 import { SwapImage } from "@/components/SwapImage";
 import { preloadImages, preloadWhenIdle } from "@/lib/preload";
-import { absUrl, DEFAULT_SHARE_IMAGE, ldScript, productJsonLd } from "@/lib/seo";
+import { absUrl, breadcrumbJsonLd, DEFAULT_SHARE_IMAGE, ldScript, productJsonLd } from "@/lib/seo";
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
+
+/** Início › Categoria › Aparelho, usado no topo da página e nos dados para o Google. */
+const crumbs = (p: { id: string; name: string; storage: string | null; category: (typeof CATEGORIES)[number]["value"] }) => {
+  const cat = CATEGORIES.find((c) => c.value === p.category);
+  return [
+    { name: "Início", path: "/" },
+    cat ? { name: cat.label, path: cat.slug } : { name: "Catálogo", path: "/catalogo" },
+    { name: [p.name, p.storage].filter(Boolean).join(" "), path: `/produto/${p.id}` },
+  ];
+};
 import { paymentLine, warrantyFor } from "@/lib/policies";
 
 export const Route = createFileRoute("/produto/$id")({
@@ -40,7 +51,7 @@ export const Route = createFileRoute("/produto/$id")({
         { name: "twitter:image", content: image },
       ],
       links: [{ rel: "canonical", href: absUrl(`/produto/${p.id}`) }],
-      scripts: [ldScript(productJsonLd(p))],
+      scripts: [ldScript(productJsonLd(p)), ldScript(breadcrumbJsonLd(crumbs(p)))],
     };
   },
   errorComponent: catalogError,
@@ -109,9 +120,24 @@ function ProductPage() {
   const sold = p.status !== "disponivel" && !soon;
   return (
     <div className="mx-auto max-w-6xl px-5 py-8 md:py-12">
-      <Link to="/catalogo" className="inline-flex items-center gap-1 text-sm text-primary hover:underline">
-        <ArrowLeft className="h-4 w-4" /> Catálogo
-      </Link>
+      <Breadcrumb>
+        <BreadcrumbList className="flex-nowrap">
+          {crumbs(p).map((c, i, all) =>
+            i < all.length - 1 ? (
+              <span key={c.path} className="contents">
+                <BreadcrumbItem className="shrink-0">
+                  <BreadcrumbLink asChild><Link to={c.path}>{c.name}</Link></BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator />
+              </span>
+            ) : (
+              <BreadcrumbItem key={c.path} className="min-w-0">
+                <BreadcrumbPage className="truncate">{c.name}</BreadcrumbPage>
+              </BreadcrumbItem>
+            ),
+          )}
+        </BreadcrumbList>
+      </Breadcrumb>
       <div className="mt-6 grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
         <div className="lg:sticky lg:top-24 lg:self-start">
           <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-3xl bg-showcase p-8">

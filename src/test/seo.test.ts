@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { absUrl, phoneDisplay, productJsonLd, storeJsonLd } from "@/lib/seo";
+import { absUrl, breadcrumbJsonLd, phoneDisplay, productJsonLd, storeJsonLd } from "@/lib/seo";
 
 const base = { id: "abc", name: "iPhone 14", storage: "128 GB", price: 2199.99, imageUrls: ["/api/public/product-image/x.jpg"] };
 
@@ -29,5 +29,11 @@ describe("dados para o Google", () => {
     expect(launch.offers?.itemCondition).toBe("https://schema.org/NewCondition");
     expect(launch.offers?.availability).toBe("https://schema.org/PreOrder");
     expect(productJsonLd({ ...base, price: null, category: "xiaomi", status: "disponivel" }).offers).toBeUndefined();
+  });
+
+  it("monta o caminho da página em ordem", () => {
+    const b = breadcrumbJsonLd([{ name: "Início", path: "/" }, { name: "iPhones novos", path: "/iphones-novos" }]);
+    expect(b.itemListElement[1]).toMatchObject({ position: 2, name: "iPhones novos" });
+    expect(b.itemListElement[1]?.item).toMatch(/\/iphones-novos$/);
   });
 });

@@ -92,3 +92,12 @@ export function productJsonLd(p: Pick<ProductWithUrls, "id" | "name" | "storage"
 
 /** Bloco <script type="application/ld+json"> para o head de uma rota. */
 export const ldScript = (data: object) => ({ type: "application/ld+json", children: JSON.stringify(data) });
+
+/** Caminho da página (Início › Categoria › Aparelho) para o Google mostrar no resultado da busca. */
+export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, item: absUrl(it.path) })),
+  };
+}
