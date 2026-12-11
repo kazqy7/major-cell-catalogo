@@ -41,6 +41,10 @@ export const comingSoonMessage = (p: Pick<Product, "name">, color?: string | nul
 export const restockMessage = (p: Pick<Product, "name" | "storage">, color?: string | null) =>
   `Olá! Quero ser avisado(a) quando o ${p.name}${p.storage ? ` ${p.storage}` : ""}${color ? ` na cor ${color}` : ""} chegar na Major Cell.`;
 
+/** Natal: a pessoa avisa que é presente, para a loja já tratar como tal. */
+export const giftMessage = (p: Pick<Product, "name" | "storage">, color?: string | null) =>
+  `Olá! Quero comprar o ${p.name}${p.storage ? ` ${p.storage}` : ""}${color ? ` na cor ${color}` : ""} de presente de Natal.`;
+
 /** Coming-soon launches: shown separately, never counted as stock. */
 export const comingSoonQuery = () =>
   queryOptions({

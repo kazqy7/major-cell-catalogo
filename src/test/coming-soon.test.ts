@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { comingSoonMessage, isComingSoon, restockMessage } from "@/lib/products";
+import { comingSoonMessage, isComingSoon, restockMessage, giftMessage } from "@/lib/products";
 
 describe("lançamentos em breve", () => {
   it("status em_breve é identificado como lançamento", () => {
@@ -18,5 +18,9 @@ describe("lançamentos em breve", () => {
       "Olá! Quero ser avisado(a) quando o iPhone 15 128 GB na cor Rosa chegar na Major Cell.",
     );
     expect(restockMessage({ name: "iPhone 15", storage: null })).not.toContain("null");
+  });
+
+  it("mensagem de presente leva modelo e cor", () => {
+    expect(giftMessage({ name: "iPhone 16", storage: "128 GB" }, "Preto")).toBe("Olá! Quero comprar o iPhone 16 128 GB na cor Preto de presente de Natal.");
   });
 });

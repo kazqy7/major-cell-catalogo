@@ -21,6 +21,7 @@ import { Route as IphonesNovosRouteImport } from './routes/iphones-novos'
 import { Route as IphonesSeminovosRouteImport } from './routes/iphones-seminovos'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as OfertasRouteImport } from './routes/ofertas'
+import { Route as PresentesDeNatalRouteImport } from './routes/presentes-de-natal'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as RedefinirSenhaRouteImport } from './routes/redefinir-senha'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -92,6 +93,11 @@ const OfertasRoute = OfertasRouteImport.update({
   path: '/ofertas',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PresentesDeNatalRoute = PresentesDeNatalRouteImport.update({
+  id: '/presentes-de-natal',
+  path: '/presentes-de-natal',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivacidadeRoute = PrivacidadeRouteImport.update({
   id: '/privacidade',
   path: '/privacidade',
@@ -157,6 +163,7 @@ export interface FileRoutesByFullPath {
   '/iphones-seminovos': typeof IphonesSeminovosRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/ofertas': typeof OfertasRoute
+  '/presentes-de-natal': typeof PresentesDeNatalRoute
   '/privacidade': typeof PrivacidadeRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -181,6 +188,7 @@ export interface FileRoutesByTo {
   '/iphones-seminovos': typeof IphonesSeminovosRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/ofertas': typeof OfertasRoute
+  '/presentes-de-natal': typeof PresentesDeNatalRoute
   '/privacidade': typeof PrivacidadeRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -206,6 +214,7 @@ export interface FileRoutesById {
   '/iphones-seminovos': typeof IphonesSeminovosRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/ofertas': typeof OfertasRoute
+  '/presentes-de-natal': typeof PresentesDeNatalRoute
   '/privacidade': typeof PrivacidadeRoute
   '/redefinir-senha': typeof RedefinirSenhaRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -232,6 +241,7 @@ export interface FileRouteTypes {
     | '/iphones-seminovos'
     | '/llms.txt'
     | '/ofertas'
+    | '/presentes-de-natal'
     | '/privacidade'
     | '/redefinir-senha'
     | '/sitemap.xml'
@@ -256,6 +266,7 @@ export interface FileRouteTypes {
     | '/iphones-seminovos'
     | '/llms.txt'
     | '/ofertas'
+    | '/presentes-de-natal'
     | '/privacidade'
     | '/redefinir-senha'
     | '/sitemap.xml'
@@ -280,6 +291,7 @@ export interface FileRouteTypes {
     | '/iphones-seminovos'
     | '/llms.txt'
     | '/ofertas'
+    | '/presentes-de-natal'
     | '/privacidade'
     | '/redefinir-senha'
     | '/sitemap.xml'
@@ -305,6 +317,7 @@ export interface RootRouteChildren {
   IphonesSeminovosRoute: typeof IphonesSeminovosRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
   OfertasRoute: typeof OfertasRoute
+  PresentesDeNatalRoute: typeof PresentesDeNatalRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
   RedefinirSenhaRoute: typeof RedefinirSenhaRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -403,6 +416,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OfertasRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/presentes-de-natal': {
+      id: '/presentes-de-natal'
+      path: '/presentes-de-natal'
+      fullPath: '/presentes-de-natal'
+      preLoaderRoute: typeof PresentesDeNatalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/privacidade': {
       id: '/privacidade'
       path: '/privacidade'
@@ -489,6 +509,7 @@ const rootRouteChildren: RootRouteChildren = {
   IphonesSeminovosRoute: IphonesSeminovosRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
   OfertasRoute: OfertasRoute,
+  PresentesDeNatalRoute: PresentesDeNatalRoute,
   PrivacidadeRoute: PrivacidadeRoute,
   RedefinirSenhaRoute: RedefinirSenhaRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,

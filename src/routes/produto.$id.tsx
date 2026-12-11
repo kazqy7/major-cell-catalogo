@@ -3,8 +3,9 @@ import { swatchTone } from "@/lib/color-swatch";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Fragment, useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, Smartphone, X } from "lucide-react";
-import { CATEGORIES, colorImageUrl, parseColors, parsePhotoColors, categoryLabel, conditionLabel, formatPrice, productMessage, comingSoonMessage, productQuery, restockMessage } from "@/lib/products";
+import { CATEGORIES, colorImageUrl, parseColors, parsePhotoColors, categoryLabel, conditionLabel, formatPrice, productMessage, comingSoonMessage, productQuery, restockMessage, giftMessage } from "@/lib/products";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { showNatal } from "@/components/NatalBar";
 import { catalogError } from "@/components/CategoryPage";
 import { FavoriteButton, StockBadge } from "@/components/FavoriteButton";
 import { InstallmentSimulator } from "@/components/InstallmentSimulator";
@@ -272,6 +273,11 @@ function ProductPage() {
               </button>
             ) : (
               <WhatsAppButton message={productMessage(p, chosenColor?.name ?? photoColor?.name)} className="w-full px-6 py-3.5 text-base" />
+            )}
+            {!sold && !soon && showNatal() && (
+              <WhatsAppButton variant="outline" message={giftMessage(p, chosenColor?.name ?? photoColor?.name)} className="mt-3 w-full px-6 py-3 text-base">
+                Quero dar de presente
+              </WhatsAppButton>
             )}
             <p className="mt-3 text-center text-xs text-muted-foreground">Atendimento direto com a Major Cell pelo WhatsApp.</p>
             {p.category !== "xiaomi" && (

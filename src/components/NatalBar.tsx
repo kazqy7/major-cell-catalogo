@@ -7,8 +7,8 @@ export const showNatal = (now: Date = new Date()) => now < NATAL_END;
 export function NatalBar() {
   if (!showNatal()) return null;
   return (
-    <Link to="/catalogo" className="block bg-gold px-5 py-2 text-center text-[13px] font-semibold text-primary-foreground sm:text-sm">
-      Presente de Natal com garantia: iPhone novo e seminovo na Major Cell <span aria-hidden="true">›</span>
+    <Link to="/presentes-de-natal" className="block truncate border-b border-white/10 bg-background px-5 py-1.5 text-center text-xs text-gold hover:underline">
+      Presentes de Natal: veja celulares por faixa de preço <span aria-hidden="true">›</span>
     </Link>
   );
 }
