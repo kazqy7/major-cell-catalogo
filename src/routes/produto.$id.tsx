@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { swatchTone } from "@/lib/color-swatch";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, Smartphone, X } from "lucide-react";
 import { CATEGORIES, colorImageUrl, parseColors, parsePhotoColors, categoryLabel, conditionLabel, formatPrice, productMessage, comingSoonMessage, productQuery } from "@/lib/products";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
@@ -124,12 +124,12 @@ function ProductPage() {
         <BreadcrumbList className="flex-nowrap">
           {crumbs(p).map((c, i, all) =>
             i < all.length - 1 ? (
-              <span key={c.path} className="contents">
+              <Fragment key={c.path}>
                 <BreadcrumbItem className="shrink-0">
                   <BreadcrumbLink asChild><Link to={c.path}>{c.name}</Link></BreadcrumbLink>
                 </BreadcrumbItem>
                 <BreadcrumbSeparator />
-              </span>
+              </Fragment>
             ) : (
               <BreadcrumbItem key={c.path} className="min-w-0">
                 <BreadcrumbPage className="truncate">{c.name}</BreadcrumbPage>
