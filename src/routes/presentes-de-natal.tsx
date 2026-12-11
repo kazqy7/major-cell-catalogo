@@ -23,7 +23,7 @@ export const Route = createFileRoute("/presentes-de-natal")({
   errorComponent: catalogError,
   component: () => (
     <>
-      <PageHeader title="Presentes de Natal" subtitle="Celulares separados por quanto você quer gastar. Todos com garantia e atendimento direto pelo WhatsApp." />
+      <PageHeader title="Presentes de Natal" subtitle="Celular com garantia para todo bolso. Escolha a faixa, separe o seu e a gente te atende pelo WhatsApp." />
       <div className="mx-auto max-w-7xl px-5 py-8">
         <Suspense fallback={<CatalogSkeleton />}>
           <Bands />

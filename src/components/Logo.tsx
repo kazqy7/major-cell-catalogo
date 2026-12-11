@@ -23,7 +23,7 @@ export function Logo({ className = "h-9 w-auto sm:h-12" }: { className?: string 
           alt="Major Cell — vendas e assistência técnica"
           width={256}
           height={240}
-          className="h-11 w-auto object-contain sm:h-14"
+          className="h-14 w-auto object-contain sm:h-[4.5rem]"
           draggable={false}
         />
       ) : (

@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import { SiteHeader } from "@/components/SiteHeader";
 import { NatalBar } from "@/components/NatalBar";
+import { Snow } from "@/components/Snow";
 import { SiteFooter } from "@/components/SiteFooter";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { Toaster } from "@/components/ui/sonner";
@@ -147,6 +148,7 @@ function RootComponent() {
         <SiteFooter />
       </div>
       <FloatingWhatsApp />
+      <Snow />
       <Toaster theme="dark" position="top-center" />
     </QueryClientProvider>
   );
