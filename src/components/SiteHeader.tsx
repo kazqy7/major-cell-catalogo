@@ -69,7 +69,7 @@ export function SiteHeader() {
         </button>
       </div>
       {open && (
-        <nav id="menu-celular" aria-label="Menu" className="bg-card px-5 pb-6 pt-2 xl:hidden">
+        <nav id="menu-celular" aria-label="Menu" className="border-t border-white/10 px-5 pb-6 pt-2 xl:hidden">
           {nav.map((n) => (
             <Link
               key={n.to}
