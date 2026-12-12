@@ -75,7 +75,8 @@ function Quiz() {
   const answers: Answers | null = done
     ? { budget: raw["budget"] as Budget, priority: raw["priority"] as Priority, seminovo: raw["seminovo"] === "sim" }
     : null;
-  const picks = answers ? pickIphones(data, answers) : [];
+  const result = answers ? pickIphones(data, answers) : null;
+  const picks = result?.items ?? [];
   const q = QUESTIONS[Math.min(step, QUESTIONS.length - 1)]!;
 
   return (
@@ -106,12 +107,16 @@ function Quiz() {
       ) : (
         <>
           <h1 className="text-4xl font-semibold leading-tight md:text-5xl">
-            {picks.length ? "Estes combinam com você" : "Nenhum iPhone nessa faixa agora"}
+            {result?.overBudget ? "Os mais próximos do seu orçamento" : picks.length ? "Estes combinam com você" : "Nenhum iPhone disponível agora"}
           </h1>
           <p className="mt-3 text-muted-foreground">
-            {picks.length
-              ? "Toque em um para ver os detalhes ou chame a gente no WhatsApp."
-              : "Tente outra faixa de preço ou veja todos os aparelhos da loja."}
+            {result?.overBudget
+              ? answers?.seminovo
+                ? "Nenhum iPhone cabe nesse valor agora. Estes são os mais baratos da loja."
+                : "Nenhum iPhone novo cabe nesse valor. Estes são os novos mais baratos, ou responda de novo aceitando seminovo."
+              : picks.length
+                ? "Toque em um para ver os detalhes ou chame a gente no WhatsApp."
+                : "Veja todos os aparelhos da loja."}
           </p>
           {picks.length > 0 && (
             <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3">

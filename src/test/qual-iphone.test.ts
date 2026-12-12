@@ -14,15 +14,20 @@ const all = [
 
 describe("pickIphones", () => {
   it("respeita o orçamento e deixa Xiaomi de fora", () => {
-    expect(pickIphones(all, { budget: "3000", priority: "camera", seminovo: true }).map((i) => i.id)).toEqual(["a"]);
+    expect(pickIphones(all, { budget: "3000", priority: "camera", seminovo: true }).items.map((i) => i.id)).toEqual(["a"]);
   });
   it("tira seminovos quando a pessoa não aceita", () => {
-    expect(pickIphones(all, { budget: "5000", priority: "bateria", seminovo: false }).map((i) => i.id)).toEqual(["c"]);
+    expect(pickIphones(all, { budget: "5000", priority: "bateria", seminovo: false }).items.map((i) => i.id)).toEqual(["c"]);
   });
   it("põe Pro na frente quando a câmera importa", () => {
-    expect(pickIphones(all, { budget: "top", priority: "camera", seminovo: true }).map((i) => i.id)).toEqual(["d", "b", "c"]);
+    expect(pickIphones(all, { budget: "top", priority: "camera", seminovo: true }).items.map((i) => i.id)).toEqual(["d", "b", "c"]);
   });
   it("põe os menores na frente quando quer compacto", () => {
-    expect(pickIphones(all, { budget: "5000", priority: "compacto", seminovo: true })[0]!.id).toBe("c");
+    expect(pickIphones(all, { budget: "5000", priority: "compacto", seminovo: true }).items[0]!.id).toBe("c");
+  });
+  it("mostra os mais baratos acima do orçamento quando nada cabe", () => {
+    const r = pickIphones(all, { budget: "3000", priority: "camera", seminovo: false });
+    expect(r.overBudget).toBe(true);
+    expect(r.items.map((i) => i.id)).toEqual(["c", "d"]);
   });
 });
