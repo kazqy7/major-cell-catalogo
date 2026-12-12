@@ -38,10 +38,7 @@ export function NatalHero({ products }: { products: ProductWithUrls[] }) {
               ))}
             </div>
           </Link>
-          <button type="button" className="mosaic-pause" onClick={() => setPaused(!paused)}
-            aria-label={paused ? "Continuar animação" : "Pausar animação"}>
-            {paused ? <Play size={19} /> : <Pause size={19} />}
-          </button>
+
         </div>
         <Link to="/presentes-de-natal" className="holiday-ornaments" aria-label="Abrir o guia de presentes">
           <div className="ornament-window">
@@ -52,6 +49,10 @@ export function NatalHero({ products }: { products: ProductWithUrls[] }) {
             </div>
           </div>
         </Link>
+          <button type="button" className="mosaic-pause" onClick={() => setPaused(!paused)}
+            aria-label={paused ? "Continuar movimento dos enfeites" : "Pausar movimento dos enfeites"}>
+            {paused ? <Play size={19} /> : <Pause size={19} />}
+          </button>
       </div>
         <div className="holiday-copy">
           <p className="holiday-kicker">Natal Major Cell</p>

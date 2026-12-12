@@ -53,7 +53,7 @@ function GiftGuide() {
           <div className="guide-feature">
             <div className="guide-gallery" ref={track} tabIndex={0} role="region" aria-label="Fotos do aparelho por cor"
               onScroll={({ currentTarget }) => setSelection(Math.round(currentTarget.scrollLeft / currentTarget.clientWidth))}>
-              {colors.length ? colors.map(c => <img key={c.name} src={c.images[0]} alt={featured.name + " · " + c.name} />)
+              {colors.length ? colors.map(c => <img key={c.name} data-photo={c.images[0].split("/").pop()} src={c.images[0]} alt={featured.name + " · " + c.name} />)
                 : <img src={featured.imageUrls[0]} alt={featured.name} />}
             </div>
             <span className="guide-feature-info">
