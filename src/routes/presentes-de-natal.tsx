@@ -7,7 +7,7 @@ import { ProductCard } from "@/components/ProductCard";
 import { productsQuery } from "@/lib/products";
 import { giftBands } from "@/lib/presentes";
 import { showNatal } from "@/components/NatalBar";
-import ornaments from "@/assets/natal-major-cell-cereja.jpg";
+import ornaments from "@/assets/natal-major-cell-cereja.webp";
 import { absUrl } from "@/lib/seo";
 
 export const Route = createFileRoute("/presentes-de-natal")({
@@ -40,7 +40,7 @@ function GiftGuide() {
             <h1>Presentes de Natal</h1>
             <p>Escolha um celular pela faixa de preço.</p>
           </div>
-          {showNatal() && <img className="guide-ornaments" src={ornaments} alt="" width={1024} height={1024} />}
+          {showNatal() && <img className="guide-ornaments" src={ornaments} alt="" width={512} height={512} />}
         </div>
       </section>
       <div className="mx-auto max-w-7xl px-5 py-6">

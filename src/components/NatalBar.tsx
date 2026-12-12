@@ -5,10 +5,10 @@ import { WhatsAppButton } from "./WhatsAppButton";
 import { giftBands } from "@/lib/presentes";
 import { type ProductWithUrls } from "@/lib/products";
 import { photoUrl } from "@/lib/product-photo";
-import bauble from "@/assets/bola-de-natal.jpg";
-import tree from "@/assets/arvore-de-natal.jpg";
-import star from "@/assets/estrela-de-natal.jpg";
-import campaign from "@/assets/natal-major-cell-cereja.jpg";
+import bauble from "@/assets/bola-de-natal.webp";
+import tree from "@/assets/arvore-de-natal.webp";
+import star from "@/assets/estrela-de-natal.webp";
+import campaign from "@/assets/natal-major-cell-cereja.webp";
 
 export const NATAL_END = new Date("2026-12-25T00:00:00-03:00");
 export const showNatal = (now: Date = new Date()) => now < NATAL_END;
