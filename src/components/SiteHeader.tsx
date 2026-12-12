@@ -37,7 +37,7 @@ export function SiteHeader() {
   const nav = [NAV[0], ...natal, ...NAV.slice(1)];
   const navDesktop = [...natal, ...NAV_DESKTOP];
   return (
-    <header data-holiday={natal.length ? "natal" : undefined} className="sticky top-0 z-40 border-b border-white/10 bg-background/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl backdrop-saturate-150 supports-[backdrop-filter]:bg-background/55">
+    <header data-holiday={natal.length ? "natal" : undefined} className="glass-header sticky top-0 z-40 border-b border-white/10 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
       <div className={`mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 ${natal.length ? "h-16 sm:h-20" : "h-14"}`}>
         <Logo />
         <nav aria-label="Principal" className="hidden items-center gap-7 xl:flex">

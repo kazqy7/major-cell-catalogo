@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { swatchTone } from "@/lib/color-swatch";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Smartphone, X } from "lucide-react";
 import { CATEGORIES, colorImageUrl, parseColors, parsePhotoColors, categoryLabel, conditionLabel, formatPrice, productMessage, comingSoonMessage, productQuery, restockMessage, giftMessage } from "@/lib/products";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
@@ -113,6 +113,28 @@ function ProductPage() {
     return () => window.removeEventListener("keydown", onKey);
   });
 
+  // Barra fixa (como a da Apple): aparece quando o nome sai da tela e some quando o botão principal está visível.
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const ctaRef = useRef<HTMLDivElement>(null);
+  const [bar, setBar] = useState<{ top: number } | null>(null);
+  useEffect(() => {
+    const title = titleRef.current, cta = ctaRef.current;
+    if (!title || !cta || typeof IntersectionObserver === "undefined") return;
+    let titleGone = false, ctaSeen = false;
+    const update = () => {
+      const header = document.querySelector("header");
+      setBar(titleGone && !ctaSeen ? { top: header?.getBoundingClientRect().height ?? 64 } : null);
+    };
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.target === title) titleGone = !e.isIntersecting && e.boundingClientRect.top < 0;
+        else ctaSeen = e.isIntersecting;
+      }
+      update();
+    });
+    io.observe(title); io.observe(cta);
+    return () => io.disconnect();
+  }, [p?.id]);
   if (!p) return null;
   const mainImg = gallery[safeIdx];
   const colorName = chosenColor?.name ?? photoColor?.name;
@@ -120,6 +142,8 @@ function ProductPage() {
   const price = formatPrice(p.price);
   const soon = p.status === "em_breve";
   const sold = p.status !== "disponivel" && !soon;
+  const needsColor = !sold && !soon && colors.length > 0 && anyAvailable && !chosenColor;
+  const barMessage = soon ? comingSoonMessage(p, photoColor?.name) : sold || (colors.length > 0 && !anyAvailable) ? restockMessage(p) : productMessage(p, colorName);
   return (
     <div className="mx-auto max-w-6xl px-5 py-8 md:py-12">
       <Breadcrumb>
@@ -172,7 +196,7 @@ function ProductPage() {
             <p className="text-sm font-medium text-primary">{conditionLabel(p.category)} · {categoryLabel(p.category)}</p>
             <FavoriteButton id={p.id} name={p.name} className="hairline" />
           </div>
-          <h1 className="mt-2 text-4xl font-semibold tracking-tight md:text-5xl">{p.name}</h1>
+          <h1 ref={titleRef} className="mt-2 text-4xl font-semibold tracking-tight md:text-5xl">{p.name}</h1>
           {p.model && <p className="mt-1 text-lg text-muted-foreground">{p.model}</p>}
           <p className="mt-5 text-2xl font-medium">
             {soon ? <span className="text-lg text-muted-foreground">Preço a consultar</span> : price ?? <span className="text-lg text-muted-foreground">Consulte disponibilidade</span>}
@@ -260,7 +284,7 @@ function ProductPage() {
           </section>
           {p.description && <p className="mt-6 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">{p.description}</p>}
 
-          <div className="mt-10 rounded-3xl bg-card p-6">
+          <div ref={ctaRef} id="consultar" className="mt-10 scroll-mt-28 rounded-3xl bg-card p-6">
             {soon ? (
               <WhatsAppButton message={comingSoonMessage(p, photoColor?.name)} className="w-full px-6 py-3.5 text-base">Consultar lançamento</WhatsAppButton>
             ) : sold || (colors.length > 0 && !anyAvailable) ? (
@@ -288,6 +312,21 @@ function ProductPage() {
           </div>
         </div>
       </div>
+      {bar && (
+        <div className="glass-header fixed inset-x-0 z-30 border-b border-white/10" style={{ top: bar.top }}>
+          <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-5">
+            <p className="min-w-0 truncate text-sm font-semibold">{p.name}{p.storage ? ` ${p.storage}` : ""}</p>
+            <div className="flex shrink-0 items-center gap-3">
+              {!soon && price && <span className="hidden text-sm text-muted-foreground sm:inline">{price}</span>}
+              {needsColor ? (
+                <a href="#consultar" className="rounded-full bg-gold px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90">Escolher cor</a>
+              ) : (
+                <WhatsAppButton message={barMessage} className="px-4 py-2">{sold ? "Avise-me" : "Consultar"}</WhatsAppButton>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
       {zoom && mainImg && (
         <div role="dialog" aria-modal="true" aria-label="Foto ampliada" className="fixed inset-0 z-50 flex items-center justify-center bg-background/95 p-4 backdrop-blur" onClick={() => setZoom(false)}>
           <button type="button" onClick={() => setZoom(false)} aria-label="Fechar" className="absolute right-4 top-4 rounded-full bg-secondary p-2 text-foreground"><X className="h-5 w-5" /></button>

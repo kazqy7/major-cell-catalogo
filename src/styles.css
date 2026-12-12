@@ -250,3 +250,16 @@ article a[href*="wa.me"] svg { display: inline; vertical-align: middle; }
   .store-shell > header > div:first-child a[href*="wa.me"] { font-size: .75rem; }
 }
 
+
+/* Vidro do topo: a camada desfocada vai até o dobro da altura e é cortada pela máscara.
+   Assim o desfoque também lê o que está logo abaixo da barra e a borda não fica recortada. */
+.glass-header { background: color-mix(in oklab, var(--background) 92%, transparent); }
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .glass-header { background: transparent; }
+  .glass-header::before {
+    content: ""; position: absolute; inset: 0 0 -100% 0; z-index: -1; pointer-events: none;
+    background: color-mix(in oklab, var(--background) 72%, transparent);
+    -webkit-backdrop-filter: blur(24px) saturate(1.5); backdrop-filter: blur(24px) saturate(1.5);
+    -webkit-mask-image: linear-gradient(to bottom, black 50%, transparent 64%); mask-image: linear-gradient(to bottom, black 50%, transparent 64%);
+  }
+}
