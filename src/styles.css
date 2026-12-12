@@ -263,3 +263,10 @@ article a[href*="wa.me"] svg { display: inline; vertical-align: middle; }
     -webkit-mask-image: linear-gradient(to bottom, black 50%, transparent 64%); mask-image: linear-gradient(to bottom, black 50%, transparent 64%);
   }
 }
+
+/* Menu aberto: vidro mais claro, senão o fundo escuro esconde o desfoque e parece preto chapado. */
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .glass-header:has(#menu-celular)::before {
+    background: color-mix(in oklab, var(--background) 40%, transparent);
+  }
+}
