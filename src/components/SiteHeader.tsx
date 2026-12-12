@@ -11,6 +11,7 @@ const NAV = [
   { to: "/iphones-novos", label: "iPhones novos" },
   { to: "/iphones-seminovos", label: "iPhones seminovos" },
   { to: "/xiaomi", label: "Xiaomi" },
+  { to: "/qual-iphone", label: "Qual iPhone comprar?" },
   { to: "/comparar", label: "Comparar" },
   { to: "/troca", label: "Troque seu iPhone" },
   { to: "/assistencia", label: "Assistência Técnica" },

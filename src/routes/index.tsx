@@ -143,6 +143,9 @@ function Home() {
         <div className="mb-10 flex items-end justify-between gap-4">
           <div>
             <h2 className="text-3xl font-semibold md:text-4xl">Escolha por onde começar</h2>
+            <p className="mt-2 text-muted-foreground">
+              Não sabe qual iPhone escolher? <Link to="/qual-iphone" className="text-foreground underline underline-offset-4 hover:text-primary">Responda 3 perguntas</Link>
+            </p>
           </div>
         </div>
         <CategoryShowcase cats={cats} />
