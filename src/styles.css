@@ -154,11 +154,6 @@
 
 /* A campanha usa o papel cereja, as fitas brancas e os recortes magenta da arte. */
 .holiday { background: #9d1022; color: white; }
-.store-shell:has(> header[data-holiday="natal"]) .gift-guide-heading {
-  background: linear-gradient(110deg, #ac0715, #d30c1d 65%, #b30919);
-  color: white;
-}
-.store-shell:has(> header[data-holiday="natal"]) .gift-guide-heading p { color: #ffe3ed; }
 .holiday-mosaic {
   display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   position: relative; height: clamp(18rem, 48svh, 34rem); overflow: hidden;
@@ -189,19 +184,10 @@
   text-align: center;
   background: linear-gradient(100deg,#ac0817,#d30c1d 60%,#b30919);
 }
-.holiday-kicker {
-  margin-bottom: 1.15rem;
-  color: #ffe0ed;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-}
 .holiday h2 {
   font: 650 clamp(3.1rem, 5.65vw, 5.6rem)/0.99 var(--font-sans);
   letter-spacing: -0.065em;
 }
-.holiday h2 em { font-style: normal; color: #ffe6df; }
 .holiday-description {
   margin: 1rem auto 1.4rem;
   max-width: 38rem;
@@ -214,65 +200,41 @@
   min-height: 44px; font-size: 0.94rem; font-weight: 600;
 }
 .holiday-primary { padding: 0.78rem 1.4rem; background: var(--primary); color: var(--primary-foreground); border-radius: 99px; }
-.holiday-actions .hairline { padding: 0.65rem 0.2rem; background: transparent; color: white; border: 0; }
 .holiday a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .holiday :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 .gift-bands {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
-  gap: 0 1.75rem; padding: 0.65rem 1.25rem; background: white; color: #371522;
+  gap: 0 1.75rem; padding: 0.65rem 1.25rem; background: #9d1022; color: white; border-top: 1px solid rgb(255 255 255 / 0.15);
 }
 .gift-bands strong, .gift-bands a { font-size: 0.9rem; }
-.gift-bands a { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px; color: #8d1749; }
+.gift-bands a { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px; color: #ffe0ed; }
 @media (max-width: 740px) {
   .holiday-mosaic { height: clamp(9rem, 33svh, 18rem); }
   .holiday-copy { padding: 1rem 1.25rem; text-align: center; }
-  .holiday-kicker { margin-bottom: 0.75rem; }
   .holiday-description { margin: .6rem auto .75rem; }
   .holiday-actions { justify-content: center; }
   .gift-bands { gap: 0 1.2rem; }
   .gift-bands strong { width: 100%; text-align: center; }
 }
 
+.store-shell:has(> header[data-holiday="natal"]) .gift-guide-heading {
+  background: linear-gradient(110deg, #ac0715, #d30c1d 65%, #b30919);
+  color: white;
+}
+.store-shell:has(> header[data-holiday="natal"]) .gift-guide-heading p { color: #ffe3ed; }
 .gift-guide-heading { padding: 0 max(1rem, calc((100% - 62rem) / 2)) 1.25rem; }
 .guide-intro { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 9rem; }
 .guide-title { padding: 1rem 0; }
 .guide-title h1 { font-size: clamp(2.25rem, 5vw, 4rem); line-height: 1; font-weight: 650; letter-spacing: -.055em; }
 .guide-title p { margin-top: .65rem; font-size: clamp(.95rem, 2vw, 1.15rem); line-height: 1.3; }
 .guide-ornaments { align-self: stretch; width: clamp(5.6rem,25vw,10rem); object-fit: cover; mask-image: linear-gradient(90deg, transparent, black 14%, black 88%, transparent); }
-.guide-feature {
-  display: flex; align-items: center; gap: 1rem; padding: .65rem 1rem .65rem .65rem;
-  max-width: 40rem; border-radius: 1rem; color: #340b15; background: #fffcf5;
-}
-.guide-feature img { width: 5rem; height: 5rem; object-fit: contain; border-radius: .65rem; background: white; }
-.guide-feature-info { display: grid; gap: .2rem; line-height: 1.15; }
-.guide-feature-info strong { font-size: 1.15rem; }
-.guide-feature-info small { font-size: .81rem; color: #60484e; }
-.guide-feature-info > span { font-size: 1rem; font-weight: 650; }
-.guide-feature-action { margin-left: auto; display: inline-flex; align-items: center; gap: .25rem; color: var(--primary-foreground); background: var(--primary); border-radius: 99px; padding: .55rem .8rem; font-weight: 650; }
-.guide-feature:hover .guide-feature-action { text-decoration: underline; }
 .guide-bands { display: flex; justify-content: center; gap: .5rem; flex-wrap: wrap; }
 .guide-bands a { display: grid; place-items: center; min-height: 44px; }
 @media (max-width: 600px) {
   .guide-intro { gap: .25rem; min-height: 8rem; }
   .guide-bands { display: grid; grid-template-columns: 1fr 1fr; text-align: center; }
-  .guide-feature { gap: .6rem; padding: .55rem; }
-  .guide-feature img { width: 3.8rem; height: 3.8rem; }
-  .guide-feature-action { font-size: .8rem; }
 }
 
-@media (max-width: 480px) {
-  .guide-feature { display: grid; grid-template-columns: 4.75rem 1fr; column-gap: .8rem; }
-  .guide-feature img { width: 4.75rem; height: 4.75rem; grid-row: span 2; }
-  .guide-feature-action { justify-self: start; margin-left: 0; }
-}
-
-.guide-gallery { width: clamp(5rem, 24vw, 9rem); max-width: 100%; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; grid-row: span 2; border-radius: .65rem; }
-.guide-gallery::-webkit-scrollbar { display: none; }
-.guide-gallery img { flex: 0 0 100%; min-width: 0; width: 100%; height: auto; aspect-ratio: 1; scroll-snap-align: center; }
-.guide-arrows { display: inline-flex; align-items: center; gap: .4rem; }
-.guide-arrows button { width: 32px; height: 32px; font-size: 22px; line-height: 1; border-radius: 50%; background: #efe8df; }
-.guide-arrows button:disabled { opacity: .4; }
-@media (max-width: 480px) { .guide-feature { grid-template-columns: minmax(5rem, 32%) 1fr; } .guide-gallery { width: 100%; } }
 header nav[aria-label="Menu"] { max-height: calc(100dvh - 5rem); overflow-y: auto; }
 header nav[aria-label="Principal"] { column-gap: clamp(.75rem, 1.5vw, 1.5rem); }
 header a[href*="wa.me"] { box-sizing: border-box; max-width: 100%; }
@@ -288,9 +250,3 @@ article a[href*="wa.me"] svg { display: inline; vertical-align: middle; }
   .store-shell > header > div:first-child a[href*="wa.me"] { font-size: .75rem; }
 }
 
-.guide-gallery { background: #fff; }
-.guide-feature:has(.guide-gallery) { background: #fff; }
-.guide-gallery img[data-photo="g-iphone18pro-black.webp"] { clip-path: polygon(26.62% 10.00%, 24.12% 10.38%, 22.62% 10.75%, 21.25% 11.12%, 20.12% 11.50%, 19.25% 11.88%, 18.62% 12.25%, 18.00% 12.62%, 17.50% 13.00%, 17.12% 13.38%, 16.50% 13.75%, 16.25% 14.12%, 16.00% 14.50%, 15.62% 14.88%, 15.50% 15.25%, 15.12% 15.62%, 15.00% 16.00%, 14.75% 16.38%, 14.62% 16.75%, 14.38% 17.12%, 14.25% 17.50%, 14.12% 17.88%, 14.00% 18.25%, 13.88% 18.62%, 13.88% 18.75%, 13.25% 22.50%, 13.25% 26.25%, 13.25% 30.00%, 13.25% 33.75%, 13.25% 37.50%, 13.25% 41.25%, 13.25% 45.00%, 13.50% 48.75%, 13.50% 52.50%, 13.50% 56.25%, 13.50% 60.00%, 13.25% 63.75%, 13.25% 67.50%, 13.25% 71.25%, 13.25% 75.00%, 13.25% 78.75%, 13.25% 82.50%, 13.25% 86.25%, 13.25% 90.00%, 13.25% 93.75%, 13.25% 97.50%, 13.25% 100%, 75.50% 100%, 75.50% 97.50%, 75.50% 93.75%, 75.50% 90.00%, 75.50% 86.25%, 75.50% 82.50%, 75.50% 78.75%, 75.50% 75.00%, 75.50% 71.25%, 75.50% 67.50%, 75.50% 63.75%, 75.50% 60.00%, 75.50% 56.25%, 75.50% 52.50%, 75.50% 48.75%, 75.50% 45.00%, 75.50% 41.25%, 75.25% 37.50%, 75.00% 33.75%, 74.25% 30.00%, 72.50% 26.25%, 69.25% 22.50%, 59.25% 18.75%, 58.88% 18.62%, 57.62% 18.25%, 56.12% 17.88%, 54.75% 17.50%, 53.50% 17.12%, 52.38% 16.75%, 50.75% 16.38%, 49.62% 16.00%, 48.38% 15.62%, 47.00% 15.25%, 45.62% 14.88%, 44.38% 14.50%, 43.12% 14.12%, 41.75% 13.75%, 40.38% 13.38%, 39.00% 13.00%, 37.88% 12.62%, 36.50% 12.25%, 35.12% 11.88%, 33.75% 11.50%, 32.50% 11.12%, 31.12% 10.75%, 29.88% 10.38%, 27.00% 10.00%); }
-.guide-gallery img[data-photo="g-iphone18pro-burgundy.webp"] { clip-path: polygon(26.38% 10.00%, 24.12% 10.38%, 22.62% 10.75%, 21.12% 11.12%, 20.00% 11.50%, 19.12% 11.88%, 18.38% 12.25%, 18.00% 12.62%, 17.38% 13.00%, 16.88% 13.38%, 16.50% 13.75%, 16.12% 14.12%, 15.88% 14.50%, 15.62% 14.88%, 15.38% 15.25%, 15.12% 15.62%, 15.00% 16.00%, 14.62% 16.38%, 14.38% 16.75%, 14.25% 17.12%, 14.25% 17.50%, 14.12% 17.88%, 13.88% 18.25%, 13.88% 18.62%, 13.75% 18.75%, 13.12% 22.50%, 13.00% 26.25%, 13.00% 30.00%, 13.00% 33.75%, 13.00% 37.50%, 13.00% 41.25%, 13.00% 45.00%, 13.00% 48.75%, 13.00% 52.50%, 13.00% 56.25%, 13.00% 60.00%, 13.00% 63.75%, 13.00% 67.50%, 13.00% 71.25%, 13.00% 75.00%, 13.00% 78.75%, 13.00% 82.50%, 13.00% 86.25%, 13.00% 90.00%, 13.00% 93.75%, 13.00% 97.50%, 13.00% 99.88%, 75.38% 99.88%, 75.25% 97.50%, 75.50% 93.75%, 75.50% 90.00%, 75.50% 86.25%, 75.38% 82.50%, 75.50% 78.75%, 75.38% 75.00%, 75.50% 71.25%, 75.50% 67.50%, 75.38% 63.75%, 75.50% 60.00%, 75.50% 56.25%, 75.50% 52.50%, 75.50% 48.75%, 75.50% 45.00%, 75.38% 41.25%, 75.50% 37.50%, 75.12% 33.75%, 74.38% 30.00%, 72.50% 26.25%, 69.25% 22.50%, 59.50% 18.75%, 59.12% 18.62%, 57.88% 18.25%, 56.12% 17.88%, 55.00% 17.50%, 53.62% 17.12%, 52.62% 16.75%, 51.12% 16.38%, 49.75% 16.00%, 48.62% 15.62%, 47.12% 15.25%, 45.75% 14.88%, 44.62% 14.50%, 43.38% 14.12%, 42.00% 13.75%, 40.62% 13.38%, 39.12% 13.00%, 37.88% 12.62%, 36.88% 12.25%, 35.12% 11.88%, 33.88% 11.50%, 32.88% 11.12%, 31.75% 10.75%, 29.88% 10.38%, 27.38% 10.00%); }
-.guide-gallery img[data-photo="g-iphone18pro-glacier.webp"] { clip-path: polygon(26.25% 10.00%, 23.75% 10.38%, 22.38% 10.75%, 21.12% 11.12%, 19.88% 11.50%, 19.12% 11.88%, 18.50% 12.25%, 17.88% 12.62%, 16.88% 13.00%, 16.88% 13.38%, 16.50% 13.75%, 16.25% 14.12%, 15.88% 14.50%, 15.62% 14.88%, 15.38% 15.25%, 15.12% 15.62%, 14.88% 16.00%, 14.62% 16.38%, 14.50% 16.75%, 14.38% 17.12%, 14.12% 17.50%, 14.00% 17.88%, 13.88% 18.25%, 13.75% 18.62%, 13.75% 18.75%, 13.00% 22.50%, 12.88% 26.25%, 12.88% 30.00%, 12.88% 33.75%, 12.88% 37.50%, 12.88% 41.25%, 12.88% 45.00%, 12.88% 48.75%, 12.88% 52.50%, 12.88% 56.25%, 12.88% 60.00%, 12.88% 63.75%, 12.88% 67.50%, 12.88% 71.25%, 12.88% 75.00%, 12.88% 78.75%, 12.88% 82.50%, 12.88% 86.25%, 12.88% 90.00%, 12.88% 93.75%, 12.88% 97.50%, 12.88% 99.88%, 75.75% 99.88%, 75.75% 97.50%, 75.75% 93.75%, 75.75% 90.00%, 75.75% 86.25%, 75.75% 82.50%, 75.75% 78.75%, 75.75% 75.00%, 75.75% 71.25%, 75.75% 67.50%, 75.75% 63.75%, 75.75% 60.00%, 75.75% 56.25%, 75.75% 52.50%, 75.75% 48.75%, 75.75% 45.00%, 75.75% 41.25%, 75.75% 37.50%, 75.38% 33.75%, 74.38% 30.00%, 72.75% 26.25%, 69.38% 22.50%, 59.62% 18.75%, 59.12% 18.62%, 57.75% 18.25%, 56.50% 17.88%, 55.75% 17.50%, 54.38% 17.12%, 52.62% 16.75%, 51.38% 16.38%, 49.88% 16.00%, 48.62% 15.62%, 47.12% 15.25%, 45.88% 14.88%, 44.62% 14.50%, 43.50% 14.12%, 42.12% 13.75%, 40.88% 13.38%, 39.38% 13.00%, 38.12% 12.62%, 36.88% 12.25%, 35.62% 11.88%, 34.50% 11.50%, 32.88% 11.12%, 31.50% 10.75%, 29.88% 10.38%, 27.38% 10.00%); }
-.guide-gallery img[data-photo="g-iphone18pro-silver.webp"] { clip-path: polygon(25.38% 10.12%, 23.38% 10.50%, 22.12% 10.88%, 20.75% 11.25%, 19.62% 11.62%, 19.00% 12.00%, 18.38% 12.38%, 17.75% 12.75%, 17.25% 13.12%, 16.88% 13.50%, 16.38% 13.88%, 16.12% 14.25%, 15.75% 14.62%, 15.62% 15.00%, 15.25% 15.38%, 15.12% 15.75%, 14.88% 16.12%, 14.62% 16.50%, 14.50% 16.88%, 14.25% 17.25%, 14.12% 17.62%, 14.00% 18.00%, 13.88% 18.38%, 13.75% 18.75%, 13.75% 18.88%, 13.12% 22.62%, 12.88% 26.38%, 12.88% 30.12%, 12.88% 33.88%, 12.88% 37.62%, 12.88% 41.38%, 12.88% 45.12%, 12.88% 48.88%, 12.88% 52.62%, 12.88% 56.38%, 12.88% 60.12%, 12.88% 63.88%, 12.88% 67.62%, 12.88% 71.38%, 12.88% 75.12%, 12.88% 78.88%, 12.88% 82.62%, 12.88% 86.38%, 12.88% 90.12%, 12.88% 93.88%, 12.88% 97.62%, 12.88% 99.88%, 75.75% 99.88%, 75.75% 97.62%, 75.75% 93.88%, 75.75% 90.12%, 75.75% 86.38%, 75.75% 82.62%, 75.75% 78.88%, 75.75% 75.12%, 75.75% 71.38%, 75.75% 67.62%, 75.75% 63.88%, 75.75% 60.12%, 75.75% 56.38%, 75.75% 52.62%, 75.75% 48.88%, 75.75% 45.12%, 75.75% 41.38%, 75.62% 37.62%, 75.38% 33.88%, 74.50% 30.12%, 72.75% 26.38%, 69.50% 22.62%, 59.88% 18.88%, 59.50% 18.75%, 58.12% 18.38%, 56.75% 18.00%, 55.38% 17.62%, 54.12% 17.25%, 53.00% 16.88%, 51.50% 16.50%, 50.25% 16.12%, 49.00% 15.75%, 47.62% 15.38%, 46.12% 15.00%, 44.88% 14.62%, 43.62% 14.25%, 42.38% 13.88%, 41.00% 13.50%, 39.75% 13.12%, 38.38% 12.75%, 37.12% 12.38%, 35.75% 12.00%, 34.50% 11.62%, 33.38% 11.25%, 31.88% 10.88%, 30.38% 10.50%, 28.38% 10.12%); }

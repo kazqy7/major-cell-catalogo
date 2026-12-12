@@ -55,12 +55,10 @@ export function NatalHero({ products }: { products: ProductWithUrls[] }) {
           </button>
       </div>
         <div className="holiday-copy">
-          <p className="holiday-kicker">Natal Major Cell</p>
-          <h2 id="holiday-title">Um presente. <em>Mil conversas.</em></h2>
-          <p className="holiday-description">Escolha o celular de quem você quer ter por perto neste Natal.</p>
+          <h2 id="holiday-title">O presente de Natal está aqui.</h2>
+          <p className="holiday-description">Escolha o celular de quem você quer ter por perto.</p>
           <div className="holiday-actions">
             <Link to="/presentes-de-natal" className="holiday-primary">Ver presentes <ArrowUpRight size={17} aria-hidden="true" /></Link>
-            <WhatsAppButton variant="outline" message="Olá, Major Cell! Quero ajuda para escolher um presente de Natal.">Falar pelo WhatsApp</WhatsAppButton>
           </div>
         </div>
       {bands.length > 0 && (

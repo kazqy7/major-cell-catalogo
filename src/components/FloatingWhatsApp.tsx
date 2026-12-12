@@ -19,14 +19,15 @@ export function FloatingWhatsApp() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Falar com a Major Cell no WhatsApp"
-      className="fixed z-40 inline-flex h-14 items-center gap-2 rounded-full bg-gold px-5 text-sm font-semibold text-primary-foreground shadow-lg shadow-black/40 transition-transform active:scale-95 xl:hidden"
+      className="fixed z-40 inline-flex h-12 w-12 items-center justify-center gap-2 rounded-full bg-gold text-sm sm:h-14 sm:w-auto sm:px-5 font-semibold text-primary-foreground shadow-lg shadow-black/40 transition-transform active:scale-95 xl:hidden"
       style={{
         right: "max(1rem, env(safe-area-inset-right, 0px))",
         bottom: "max(1rem, env(safe-area-inset-bottom, 0px))",
       }}
     >
       <MessageCircle className="h-5 w-5" aria-hidden="true" />
-      WhatsApp
+      {/* No celular só o ícone, para não cobrir preços e links. */}
+      <span className="hidden sm:inline">WhatsApp</span>
     </a>
   );
 }
