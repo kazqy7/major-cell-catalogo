@@ -48,7 +48,7 @@ export function ProductCard({ p }: { p: ProductWithUrls }) {
   const wa = whatsappLink(sold ? restockMessage(p) : soon ? comingSoonMessage(p, sel != null ? photoColors[sel]?.name : null) : productMessage(p));
   const waLabel = sold ? "Avise-me quando chegar" : soon ? "Consultar lançamento" : "Consultar no WhatsApp";
   return (
-    <article ref={card} onPointerEnter={warm} onTouchStart={warm} onFocus={warm} className="group relative flex flex-col rounded-2xl bg-card p-3 text-center sm:rounded-3xl sm:p-6 transition-transform duration-500 hover:scale-[1.01]">
+    <article ref={card} onPointerEnter={warm} onTouchStart={warm} onFocus={warm} className="group relative flex min-w-0 flex-col rounded-2xl bg-card p-3 text-center sm:rounded-3xl sm:p-6 transition-transform duration-500 hover:scale-[1.01]">
       <FavoriteButton id={p.id} name={p.name} className="absolute right-1.5 top-1.5 z-10 sm:right-4 sm:top-4" />
       <Link to="/produto/$id" params={{ id: p.id }} className="block">
         <p className="text-sm font-medium text-primary">{conditionLabel(p.category)}</p>
@@ -107,12 +107,12 @@ export function ProductCard({ p }: { p: ProductWithUrls }) {
           </span>
         )}
       </p>
-      <div className="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 whitespace-nowrap text-[13px] sm:mt-4 sm:gap-y-3 sm:text-sm">
+      <div className="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-center text-[13px] sm:mt-4 sm:gap-y-3 sm:text-sm">
         <Link to="/produto/$id" params={{ id: p.id }} aria-label={`${hasColors ? "Escolher cor" : "Ver detalhes"}: ${label}`} className="w-full rounded-full bg-gold px-3 py-2 font-semibold text-primary-foreground sm:w-auto sm:px-5">
           {hasColors ? "Escolher cor" : "Ver detalhes"}
         </Link>
         {(sold || soon || !hasColors) && wa && (
-          <a href={wa} target="_blank" rel="noopener noreferrer" aria-label={`${waLabel}: ${label}`} className="inline-flex items-center text-primary hover:underline">
+          <a href={wa} target="_blank" rel="noopener noreferrer" aria-label={`${waLabel}: ${label}`} className="inline-flex max-w-full flex-wrap justify-center text-primary hover:underline">
             {waLabel} <ChevronRight className="h-4 w-4" />
           </a>
         )}

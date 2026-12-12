@@ -1,6 +1,6 @@
 export function PageHeader({ title, subtitle, icon }: { title: string; subtitle?: string; icon?: string | undefined }) {
   return (
-    <section className="mx-auto max-w-5xl px-5 pb-6 pt-16 text-center md:pt-24">
+    <section className="store-page-heading mx-auto max-w-5xl px-5 pb-6 pt-16 text-center md:pt-24">
       <h1 className="text-5xl font-semibold tracking-tight md:text-7xl">
         {icon && (
           <span

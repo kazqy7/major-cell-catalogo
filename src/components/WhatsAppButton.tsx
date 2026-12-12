@@ -16,7 +16,7 @@ export function WhatsAppButton({
 }) {
   const href = whatsappLink(message);
   const base =
-    "inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-all";
+    "inline-flex max-w-full min-w-0 items-center justify-center text-center whitespace-normal gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-all";
   const styles =
     variant === "gold"
       ? "bg-gold text-primary-foreground hover:opacity-90"

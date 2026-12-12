@@ -137,14 +137,14 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <div className="flex min-h-screen flex-col">
+      <div className="store-shell flex min-h-screen flex-col">
         <SiteHeader />
         <main className="flex-1">
           <Outlet />
         </main>
         <SiteFooter />
+        <FloatingWhatsApp />
       </div>
-      <FloatingWhatsApp />
       <Toaster theme="dark" position="top-center" />
     </QueryClientProvider>
   );

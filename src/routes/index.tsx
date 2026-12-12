@@ -103,7 +103,7 @@ function Home() {
   ] as const;
   return (
     <>
-      <NatalHero />
+      <NatalHero products={data} />
 
       {/* Primeira tela: um título, um botão principal e o iPhone mais novo da loja em destaque. */}
       <section className="mx-auto max-w-7xl px-5 pt-10 md:pt-16">
