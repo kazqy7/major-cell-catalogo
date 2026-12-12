@@ -62,9 +62,9 @@ export function Reviews() {
       {REVIEWS.length > 0 && (
         <div className="mt-6 grid gap-5 md:grid-cols-3">
           {REVIEWS.map((r) => (
-            <figure key={r.name} className="rounded-3xl bg-card p-6">
+            <figure key={r.name} className="border-t border-white/10 pt-5">
               <Stars value={r.rating} />
-              <blockquote className="mt-3 whitespace-pre-line break-words text-sm">{r.text}</blockquote>
+              <blockquote className="mt-3 whitespace-pre-line break-words text-base">{r.text}</blockquote>
               <figcaption className="mt-3 text-xs text-muted-foreground">{r.name} · Avaliação do Google</figcaption>
             </figure>
           ))}
@@ -77,9 +77,9 @@ export function Reviews() {
       ) : (
         <div className="mt-6 grid gap-5 md:grid-cols-3">
           {data.slice(0, 12).map((r) => (
-            <figure key={r.id} className="rounded-3xl bg-card p-6">
+            <figure key={r.id} className="border-t border-white/10 pt-5">
               <Stars value={r.rating} />
-              {r.comment && <blockquote className="mt-3 whitespace-pre-line break-words text-sm">{r.comment}</blockquote>}
+              {r.comment && <blockquote className="mt-3 whitespace-pre-line break-words text-base">{r.comment}</blockquote>}
               <figcaption className="mt-3 text-xs text-muted-foreground">
                 {shownName(r.display_name)} · {new Date(r.created_at).toLocaleDateString("pt-BR")}
               </figcaption>

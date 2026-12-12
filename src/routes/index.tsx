@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { ArrowRight, MessageCircle } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { IphoneOrbit } from "@/components/IphoneOrbit";
 import catSemi from "@/assets/cat-seminovo.jpg";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
@@ -94,13 +94,6 @@ function Home() {
         }]
       : []),
   ];
-  const shortcuts = [
-    { to: "/iphones-novos", label: "iPhones disponíveis" },
-    ...(hasSemi ? [{ to: "/iphones-seminovos", label: "Seminovos" }] : []),
-    { to: "/comparar", label: "Comparar iPhones" },
-    { to: "/troca", label: "Trocar iPhone usado" },
-    { to: "/assistencia", label: "Assistência Técnica" },
-  ] as const;
   return (
     <>
       <NatalHero products={data} />
@@ -119,9 +112,6 @@ function Home() {
               <Link to="/catalogo" className="rounded-full bg-gold px-7 py-3.5 text-base font-semibold text-primary-foreground">
                 Ver aparelhos disponíveis
               </Link>
-              <WhatsAppButton variant="outline" className="px-6 py-3.5" message="Olá, Major Cell! Gostaria de atendimento.">
-                Falar pelo WhatsApp
-              </WhatsAppButton>
             </div>
           </div>
           {heroProduct ? (
@@ -149,6 +139,25 @@ function Home() {
         </div>
       </section>
 
+      <section className="mx-auto max-w-7xl px-5 pt-16">
+        <div className="mb-10 flex items-end justify-between gap-4">
+          <div>
+            <h2 className="text-3xl font-semibold md:text-4xl">Escolha por onde começar</h2>
+          </div>
+        </div>
+        <CategoryShowcase cats={cats} />
+
+        {launches.length > 0 && (
+          <div className="mt-16">
+            <h3 className="text-2xl font-semibold md:text-3xl">Lançamentos iPhone</h3>
+            <p className="mt-2 max-w-2xl text-base text-muted-foreground">Apresentados pela Apple em setembro de 2026. Ainda sem estoque na Major Cell — consulte preço e previsão pelo WhatsApp.</p>
+            <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+              {launches.map((p) => <ProductCard key={p.id} p={p} />)}
+            </div>
+          </div>
+        )}
+      </section>
+
       <TrustStrip />
 
       <section className="mx-auto max-w-7xl px-5 pt-20 text-center">
@@ -159,13 +168,6 @@ function Home() {
         <div className="relative mt-6 w-full">
           <IphoneOrbit products={[...data, ...launches]} />
         </div>
-        <nav aria-label="Atalhos" className="mx-auto mt-12 grid max-w-3xl grid-cols-2 gap-3 sm:flex sm:justify-center">
-          {shortcuts.map(({ to, label }) => (
-            <Link key={to} to={to} className="flex items-center justify-center gap-2 rounded-2xl hairline px-4 py-3 text-sm text-foreground transition-colors hover:border-primary hover:text-primary">
-              {label}
-            </Link>
-          ))}
-        </nav>
       </section>
 
       {featured.length > 0 && (
@@ -185,39 +187,12 @@ function Home() {
 
       {lineup && <ColorLineup p={lineup} />}
 
-      <section className="mx-auto max-w-7xl px-5 py-20">
-        <div className="mb-10 flex items-end justify-between gap-4">
-          <div>
-            <h2 className="text-3xl font-semibold md:text-4xl">Escolha por onde começar</h2>
-          </div>
-        </div>
-        <CategoryShowcase cats={cats} />
-
-        {launches.length > 0 && (
-          <div className="mt-16">
-            <h3 className="text-2xl font-semibold md:text-3xl">Lançamentos iPhone</h3>
-            <p className="mt-2 max-w-2xl text-base text-muted-foreground">Apresentados pela Apple em setembro de 2026. Ainda sem estoque na Major Cell — consulte preço e previsão pelo WhatsApp.</p>
-            <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
-              {launches.map((p) => <ProductCard key={p.id} p={p} />)}
-            </div>
-          </div>
-        )}
-      </section>
-
       <Reviews />
 
       <StoreVisit />
 
       <StoreFaq />
 
-      <section className="mx-auto max-w-7xl px-5 pb-20">
-        <div className="flex flex-col items-center gap-4 rounded-3xl bg-card p-8 text-center">
-          <MessageCircle className="h-8 w-8 text-primary" strokeWidth={1.5} />
-          <h2 className="text-2xl font-semibold md:text-3xl">Ficou com dúvida? Fale com a gente.</h2>
-          <p className="max-w-md text-muted-foreground">Atendimento pelo WhatsApp oficial da Major Cell.</p>
-          <WhatsAppButton className="px-6 py-3" message="Olá, Major Cell! Gostaria de atendimento.">Falar pelo WhatsApp</WhatsAppButton>
-        </div>
-      </section>
     </>
   );
 }

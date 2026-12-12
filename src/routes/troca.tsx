@@ -80,7 +80,7 @@ function TradeInPage() {
     const t: TradeIn = {
       ...f,
       wanted: wanted ? `${wanted.name} ${wanted.storage ?? ""}`.trim() : "",
-      wantedLink: wanted ? `${window.location.origin}/produto/${wanted.id}` : "",
+      wantedLink: "", // a mensagem leva só o nome do aparelho, sem link
     };
     const errs = validateTradeIn(t);
     setErrors(errs);
@@ -336,7 +336,8 @@ function TradeInPage() {
             </div>
           )}
 
-          <div className="mt-10 flex items-center justify-between gap-3">
+          {/* Botões presos no rodapé da tela: ninguém precisa rolar até o fim da lista para continuar. */}
+          <div className="glass-header sticky bottom-0 z-20 -mx-5 mt-10 flex items-center justify-between gap-3 border-t border-white/10 px-5 py-3 sm:mx-0 sm:px-0">
             {step > 0 ? (
               <button type="button" onClick={() => go(step - 1)} className="inline-flex items-center gap-2 rounded-full px-4 py-3 text-sm text-muted-foreground hover:text-foreground focus-visible:text-foreground">
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Voltar

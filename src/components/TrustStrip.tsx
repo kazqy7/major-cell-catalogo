@@ -10,7 +10,7 @@ type Item = {
 };
 
 /**
- * "Por que comprar na Major Cell": cartões que arrastam para o lado no celular, como a fileira da loja da Apple.
+ * "Por que comprar na Major Cell": lista curta com linha fina, sem cartões.
  * Garantia, pagamento e endereço vêm de src/config/store.ts; item sem informação cadastrada não aparece.
  */
 export function TrustStrip() {
@@ -68,22 +68,24 @@ export function TrustStrip() {
       <h2 id="por-que-comprar" className="text-2xl font-semibold md:text-3xl">
         Por que comprar na Major Cell
       </h2>
-      <ul className="-mx-5 mt-6 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden">
+      <ul className="mt-6 grid grid-cols-1 gap-x-8 sm:grid-cols-2 lg:grid-cols-5">
         {items.map(({ icon: Icon, title, detail, to }) => {
           const body = (
             <>
-              <Icon className="h-6 w-6 text-gold" aria-hidden="true" />
-              <p className="mt-4 text-base font-semibold text-foreground">{title}</p>
+              <p className="flex items-center gap-2 text-base font-semibold text-foreground">
+                <Icon className="h-5 w-5 shrink-0 text-gold" aria-hidden="true" />
+                {title}
+              </p>
               <p className="mt-1 text-sm text-muted-foreground">{detail}</p>
             </>
           );
-          const cls = "block h-full rounded-3xl bg-card p-6";
+          const cls = "block h-full border-t border-white/10 py-4";
           return (
-            <li key={title} className="w-64 shrink-0 snap-start lg:w-auto">
+            <li key={title}>
               {to ? (
                 <Link
                   to={to}
-                  className={`${cls} transition-colors hover:bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`}
+                  className={`${cls} group transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary`}
                 >
                   {body}
                 </Link>

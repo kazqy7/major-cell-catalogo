@@ -2,8 +2,8 @@ import { useRouterState } from "@tanstack/react-router";
 import { MessageCircle } from "lucide-react";
 import { whatsappLink } from "@/config/store";
 
-// Telas onde o botão atrapalharia: painel e login.
-const HIDDEN = ["/admin", "/entrar", "/redefinir-senha"];
+// Telas onde o botão atrapalharia: painel, login e a troca (que tem o próprio botão preso no rodapé).
+const HIDDEN = ["/admin", "/entrar", "/redefinir-senha", "/troca"];
 
 /**
  * Botão de WhatsApp fixo no canto da tela, só no celular e no tablet
