@@ -8,8 +8,9 @@ export function paymentLine(payments = POLICIES.payments, max = INSTALLMENTS.max
     if (/cart/i.test(p) && max > 1) return `${label} em até ${max}x`;
     return /pix/i.test(p) && POLICIES.pixNote ? `${label} ${POLICIES.pixNote}` : label;
   });
-  if (items.length <= 1) return items[0] ?? "";
-  return `${items.slice(0, -1).join(", ")} ou ${items[items.length - 1]}`;
+  if (!items.length) return "";
+  const line = items.length === 1 ? items[0]! : `${items.slice(0, -1).join(", ")} ou ${items[items.length - 1]}`;
+  return POLICIES.cashDiscount ? `${line}, com ${POLICIES.cashDiscount}` : line;
 }
 
 /** Garantia do aparelho pela categoria; vazio quando a loja não informou. */

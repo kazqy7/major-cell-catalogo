@@ -1,85 +1,114 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Link, useNavigate, useSearch } from "@tanstack/react-router";
-import { useState } from "react";
-import { X } from "lucide-react";
-import { conditionLabel, formatPrice, productMessage, productsQuery, type ProductWithUrls } from "@/lib/products";
-import { PRIORITIES, reason, recommend, specFor, type Priority } from "@/lib/iphone-specs";
-import { differences, plainFeatures, profilePhrases } from "@/lib/plain-compare";
+import type { ReactNode } from "react";
+import { ChevronDown, X } from "lucide-react";
+import { appleSpec, inches, lensCount, videoHours, type AppleSpec } from "@/lib/apple-compare";
+import { AiArt, BatteryArt, CamerasArt, ChargingArt, ChipArt, DesignArt, FrontCameraArt, PortArt, SafetyArt, ScreenArt, WaterArt } from "@/components/SpecArt";
+import { conditionLabel, formatPrice, parsePhotoColors, productMessage, productsQuery } from "@/lib/products";
+import { simulate } from "@/lib/installments";
+import { INSTALLMENTS, POLICIES } from "@/config/store";
+import { specFor } from "@/lib/iphone-specs";
+import { differences } from "@/lib/plain-compare";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { PageHeader } from "@/components/PageHeader";
 
-const WA_LABEL = "Quero saber mais pelo WhatsApp";
+
+const COMPARE_FAQ = [
+  { q: "Qual a diferença entre iPhone novo e seminovo?", a: `O novo vem lacrado, com ${POLICIES.warranty.iphone_novo}. O seminovo já foi usado, passa por revisão na loja e tem ${POLICIES.warranty.iphone_seminovo} na Major Cell.` },
+  { q: "Como saber a saúde da bateria de um seminovo?", a: "Ela aparece na página de cada seminovo, em porcentagem. Quanto mais perto de 100%, mais perto da bateria de um aparelho novo." },
+  { q: "Posso parcelar?", a: `Sim, no cartão em até ${INSTALLMENTS.maxInstallments}x. O valor de cada parcela aparece abaixo do preço de cada aparelho.` },
+  { q: "Tem desconto para pagar à vista?", a: POLICIES.cashDiscount ? `Sim, ${POLICIES.cashDiscount}.` : "Consulte a loja pelo WhatsApp." },
+  { q: "Posso dar meu iPhone usado como parte do pagamento?", a: "Sim. Na página Troque seu iPhone você conta como está o seu aparelho e a gente responde pelo WhatsApp com as possibilidades de troca." },
+  { q: "O que é Apple Intelligence?", a: "É o conjunto de recursos de inteligência artificial da Apple, como a nova Siri, ferramentas de escrita e edição de fotos. Só funciona nos modelos marcados como compatíveis nesta comparação." },
+];
+
+type Section = { key: keyof AppleSpec; title: string; art: (s: AppleSpec) => ReactNode; extra?: keyof AppleSpec };
+const SECTIONS: Section[] = [
+  { key: "tela", title: "Tela", art: (s) => <ScreenArt inches={inches(s)} /> },
+  { key: "design", title: "Design", art: () => <DesignArt /> },
+  { key: "resistencia", title: "Resistência", art: () => <WaterArt /> },
+  { key: "chip", title: "Chip", art: (s) => <ChipArt name={s.chip[0] ?? ""} /> },
+  { key: "bateria", title: "Bateria", art: (s) => <BatteryArt hours={videoHours(s)} /> },
+  { key: "cameras", title: "Câmeras traseiras", art: (s) => <CamerasArt lenses={lensCount(s)} />, extra: "abertura" },
+  { key: "frontal", title: "Câmera frontal", art: () => <FrontCameraArt /> },
+  { key: "ai", title: "Apple Intelligence", art: (s) => <AiArt on={!!s.ai[0]} /> },
+  { key: "seguranca", title: "Segurança", art: () => <SafetyArt /> },
+  { key: "conector", title: "Conector", art: (s) => <PortArt usbc={/USB‑C/.test(s.conector[0] ?? "")} /> },
+  { key: "magsafe", title: "Recarga sem fio", art: (s) => <ChargingArt magsafe={/MagSafe/.test(s.magsafe[0] ?? "")} /> },
+];
 
 export function CompareTable() {
   const { data } = useSuspenseQuery(productsQuery());
   const iphones = data.filter((p) => p.category !== "xiaomi");
   const search = useSearch({ from: "/comparar" });
   const navigate = useNavigate({ from: "/comparar" });
-  const ids = (search.ids ?? "").split(",").filter((id) => iphones.some((p) => p.id === id)).slice(0, 3);
+  // Sem escolha na URL, abre com os dois iPhones mais novos da loja, como a Apple faz.
+  const fallback = [...iphones].filter((p) => specFor(p.name))
+    .sort((a, b) => specFor(b.name)!.chipGen - specFor(a.name)!.chipGen || (a.price ?? 0) - (b.price ?? 0))
+    .filter((p, i, arr) => arr.findIndex((o) => specFor(o.name)!.chipGen === specFor(p.name)!.chipGen) === i)
+    .slice(0, 2).map((p) => p.id);
+  const fromUrl = (search.ids ?? "").split(",").filter((id) => iphones.some((p) => p.id === id)).slice(0, 3);
+  const ids = fromUrl.length ? fromUrl : fallback;
   const selected = ids.map((id) => iphones.find((p) => p.id === id)!);
   const setIds = (next: string[]) => navigate({ search: next.length ? { ids: next.join(",") } : {}, replace: true });
 
   const items = selected.flatMap((p) => { const spec = specFor(p.name); return spec ? [{ p, name: p.name, price: p.price, spec }] : []; });
   const complete = items.length === selected.length;
-  const newestGen = Math.max(...items.map((i) => i.spec.chipGen));
-  const newestUnique = items.filter((i) => i.spec.chipGen === newestGen).length === 1;
   const diffs = complete ? differences(items) : [];
+  const specs = selected.map((p) => appleSpec(p.name));
+  // No celular cabem 2 colunas lado a lado; a 3ª aparece do tablet para cima.
+  const col = (i: number) => (i === 2 ? "hidden sm:block" : "");
+  const slots = [0, 1, 2].filter((i) => i <= selected.length && i < 3);
 
   return (
     <div className="mx-auto max-w-6xl px-5 pb-20">
-      <PageHeader title="Qual iPhone combina com você?" subtitle="Escolha 2 ou 3 iPhones da loja e veja, em palavras simples, o que muda entre eles." />
+      <PageHeader title="Compare os iPhones" subtitle="Escolha os modelos e veja lado a lado o que muda." />
 
-      <div className="mt-8 grid gap-4 sm:grid-cols-3">
-        {[0, 1, 2].map((i) => {
-          if (i > selected.length) return null;
+      <div className="mt-8 grid grid-cols-2 gap-x-4 sm:grid-cols-3 sm:gap-x-8">
+        {slots.map((i) => {
           const p = selected[i];
-          const it = items.find((x) => x.p === p);
           return (
-            <div key={i} className="flex flex-col rounded-3xl bg-card p-5">
-              <label className="text-xs text-muted-foreground" htmlFor={`slot-${i}`}>{p ? `iPhone ${i + 1}` : "Adicionar iPhone"}</label>
-              <div className="mt-1 flex gap-2">
-                <select id={`slot-${i}`} value={p?.id ?? ""}
+            <div key={i} className={`flex flex-col ${col(i)}`}>
+              <div className="flex gap-1">
+                <select id={`slot-${i}`} aria-label={`iPhone ${i + 1}`} value={p?.id ?? ""}
                   onChange={(e) => { const n = [...ids]; n[i] = e.target.value; setIds(n.filter(Boolean)); }}
-                  className="w-full rounded-full border border-border bg-background px-4 py-2.5 text-sm text-foreground">
+                  className="w-full min-w-0 rounded-full border border-border bg-background px-3 py-2.5 text-sm text-foreground">
                   <option value="">Escolher iPhone</option>
                   {iphones.map((o) => (
                     <option key={o.id} value={o.id} disabled={ids.includes(o.id) && o.id !== p?.id}>
-                      {o.name} {o.storage} — {formatPrice(o.price) ?? "Consulte"}
+                      {o.name} {o.storage} ({conditionLabel(o.category)})
                     </option>
                   ))}
                 </select>
-                {p && (
-                  <button type="button" aria-label={`Remover ${p.name}`} onClick={() => setIds(ids.filter((x) => x !== p.id))} className="rounded-full p-2.5 hairline">
+                {p && selected.length > 1 && (
+                  <button type="button" aria-label={`Remover ${p.name}`} onClick={() => setIds(ids.filter((x) => x !== p.id))} className="shrink-0 rounded-full p-2.5 hairline">
                     <X className="h-4 w-4" />
                   </button>
                 )}
               </div>
               {p && (
-                <div className="mt-5 flex flex-1 flex-col">
-                  <div className="mx-auto aspect-square w-full max-w-[200px] rounded-2xl bg-showcase p-3">
-                    {p.imageUrls[0] && <img src={p.imageUrls[0]} alt={p.name} className="h-full w-full object-contain" />}
+                <div className="mt-6 flex flex-1 flex-col items-center text-center">
+                  <div className="aspect-square w-full max-w-[220px] overflow-hidden rounded-3xl bg-showcase p-4">
+                    {p.imageUrls[0] && <img src={p.imageUrls[0]} alt={p.name} width={300} height={300} className="h-full w-full object-contain" />}
                   </div>
-                  <p className="mt-4 text-center text-sm text-primary">{conditionLabel(p.category)}</p>
-                  <Link to="/produto/$id" params={{ id: p.id }} className="mt-1 block text-center text-xl font-semibold hover:text-primary">{p.name}</Link>
-                  <p className="mt-1 text-center text-2xl text-primary">{formatPrice(p.price) ?? "Consulte disponibilidade"}</p>
-                  {p.storage && <p className="text-center text-sm text-muted-foreground">{p.storage} de espaço</p>}
-
-                  {it && selected.length >= 2 && complete && (
-                    <ul className="mt-4 space-y-1.5 text-sm">
-                      {profilePhrases(items, it).map((t) => <li key={t} className="rounded-xl bg-background/60 px-3 py-2">{t}</li>)}
-                    </ul>
-                  )}
-                  {it && (
-                    <dl className="mt-4 space-y-3 text-sm">
-                      {plainFeatures(it.spec, selected.length >= 2 && newestUnique && it.spec.chipGen === newestGen).map((f) => (
-                        <div key={f.label}>
-                          <dt className="text-xs text-muted-foreground">{f.label}</dt>
-                          <dd>{f.text}</dd>
-                        </div>
+                  <p className="mt-4 text-sm text-primary">{conditionLabel(p.category)}</p>
+                  <Link to="/produto/$id" params={{ id: p.id }} className="mt-1 text-lg font-semibold leading-tight hover:text-primary sm:text-2xl">{p.name}</Link>
+                  {p.storage && <p className="text-sm text-muted-foreground">{p.storage}</p>}
+                  {parsePhotoColors(p.photo_colors).length > 1 && (
+                    <span className="mt-3 flex flex-wrap justify-center gap-1.5" aria-label="Cores">
+                      {parsePhotoColors(p.photo_colors).map((c) => (
+                        <span key={c.name} title={c.name} className="h-3 w-3 rounded-full border border-white/20" style={{ backgroundColor: c.hex ?? "var(--muted)" }} />
                       ))}
-                    </dl>
+                    </span>
                   )}
-                  <WhatsAppButton message={productMessage(p)} className="mt-5 w-full">{WA_LABEL}</WhatsAppButton>
+                  <p className="mt-5 text-lg font-semibold sm:text-2xl">{formatPrice(p.price) ?? "Consulte"}</p>
+                  {simulate(p.price, INSTALLMENTS.maxInstallments) && (
+                    <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
+                      ou {INSTALLMENTS.maxInstallments}x de {formatPrice(simulate(p.price, INSTALLMENTS.maxInstallments)!.installment)}
+                    </p>
+                  )}
+                  {p.price != null && POLICIES.cashDiscount && <p className="mt-1 text-xs text-primary sm:text-sm">{POLICIES.cashDiscount}</p>}
+                  <WhatsAppButton message={productMessage(p)} className="mt-6 w-full text-xs sm:text-sm">Consultar</WhatsAppButton>
                 </div>
               )}
             </div>
@@ -87,78 +116,71 @@ export function CompareTable() {
         })}
       </div>
 
-      {selected.length >= 2 ? (
-        diffs.length > 0 && (
-          <section aria-labelledby="diff" className="mt-10 rounded-3xl bg-card p-6">
-            <h2 id="diff" className="text-2xl font-semibold">Qual é a diferença na prática?</h2>
-            <ul className="mt-4 space-y-3">
-              {diffs.map((d) => <li key={d} className="flex gap-3 text-base"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />{d}</li>)}
-            </ul>
-          </section>
-        )
-      ) : (
-        <p className="mt-8 text-center text-sm text-muted-foreground">Escolha pelo menos 2 iPhones para ver o que muda entre eles.</p>
+      {specs.some(Boolean) && (
+        <div className="mt-14">
+          {SECTIONS.map((sec) => {
+            const lines = (s: AppleSpec | null) => (s ? [...s[sec.key], ...(sec.extra ? s[sec.extra] : [])] : []);
+            const slots = Math.max(...specs.map((s) => lines(s).length));
+            // Só as linhas que algum dos aparelhos escolhidos tem; as vazias em todos somem.
+            const used = Array.from({ length: slots }, (_, j) => j).filter((j) => specs.some((s) => lines(s)[j]));
+            return (
+              <section key={sec.key} className="border-t border-white/10 py-10">
+                <h2 className="text-center text-2xl font-semibold sm:text-3xl">{sec.title}</h2>
+                <div className="mt-8 grid grid-cols-2 gap-x-4 sm:grid-cols-3 sm:gap-x-8">
+                  {specs.map((s, i) => (
+                    <div key={selected[i]!.id} className={`text-foreground ${col(i)}`}>
+                      {s ? sec.art(s) : <p className="text-center text-sm text-muted-foreground">Consulte a loja</p>}
+                    </div>
+                  ))}
+                </div>
+                {/* Uma linha da grade por item, para o texto de uma coluna ficar na altura do da outra. */}
+                {used.map((j) => (
+                  <div key={j} className="mt-3 grid grid-cols-2 gap-x-4 text-center text-sm sm:grid-cols-3 sm:gap-x-8 sm:text-base">
+                    {specs.map((s, i) => (
+                      <p key={selected[i]!.id} className={col(i)}>{s ? lines(s)[j] || (j === 0 ? "Não tem" : "") : ""}</p>
+                    ))}
+                  </div>
+                ))}
+              </section>
+            );
+          })}
+        </div>
       )}
 
-      <section className="mt-6 rounded-3xl hairline p-6 text-sm">
-        <h2 className="font-semibold">O que significa o "GB"?</h2>
-        <p className="mt-1 text-muted-foreground">É o espaço para guardar fotos, vídeos, aplicativos e arquivos. Quanto maior o número, mais coisas cabem. A quantidade exata depende do tamanho de cada arquivo.</p>
+      {selected.length >= 2 && diffs.length > 0 && (
+        <section aria-labelledby="diff" className="mt-10 border-t border-white/10 pt-8">
+          <h2 id="diff" className="text-2xl font-semibold">Qual é a diferença na prática?</h2>
+          <ul className="mt-4 space-y-3">
+            {diffs.map((d) => <li key={d} className="text-base text-muted-foreground">{d}</li>)}
+          </ul>
+        </section>
+      )}
+
+      <p className="mt-10 text-base">
+        Ainda em dúvida? <Link to="/qual-iphone" className="underline underline-offset-4 hover:text-primary">Responda 3 perguntas</Link> e veja qual combina com você.
+      </p>
+      <section aria-labelledby="faq-comparar" className="mt-14 border-t border-white/10 pt-10">
+        <h2 id="faq-comparar" className="text-2xl font-semibold sm:text-3xl">Perguntas frequentes</h2>
+        <div className="mt-6 divide-y divide-white/10 border-y border-white/10">
+          {COMPARE_FAQ.map(({ q, a }) => (
+            <details key={q} className="group">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-base font-medium [&::-webkit-details-marker]:hidden">
+                {q}
+                <ChevronDown className="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
+              </summary>
+              <p className="pb-5 text-base text-muted-foreground">{a}</p>
+            </details>
+          ))}
+        </div>
       </section>
 
-      <Advisor iphones={iphones} onCompare={setIds} />
-      <p className="mt-6 text-xs text-muted-foreground">Informações dos aparelhos conforme a Apple. Preços e estoque do catálogo atual da Major Cell.</p>
+      <section aria-label="Informações legais" className="mt-10 space-y-2 text-xs text-muted-foreground">
+        <p>As características dos aparelhos vêm da página de comparação de iPhones da Apple (apple.com/br/iphone/compare). Os desenhos são ilustrativos e não são imagens oficiais da Apple.</p>
+        <p>A autonomia de bateria é a informada pela Apple em testes de reprodução de vídeo e varia conforme o uso, as configurações e a idade da bateria. Nos seminovos, a saúde da bateria aparece na página de cada aparelho.</p>
+        <p>A resistência à água e à poeira foi testada pela Apple em condições controladas de laboratório e pode diminuir com o uso.</p>
+        <p>A disponibilidade dos recursos de Apple Intelligence e dos idiomas é definida pela Apple e pode mudar com atualizações do iOS.</p>
+        <p>Preços, cores e estoque são do catálogo atual da Major Cell e podem mudar sem aviso. O parcelamento no cartão tem o acréscimo da maquininha; o valor exato aparece no simulador da página do aparelho. {POLICIES.cashDiscount && `${POLICIES.cashDiscount[0]!.toUpperCase()}${POLICIES.cashDiscount.slice(1)}.`}</p>
+      </section>
     </div>
-  );
-}
-
-function Advisor({ iphones, onCompare }: { iphones: ProductWithUrls[]; onCompare: (ids: string[]) => void }) {
-  const [budget, setBudget] = useState("");
-  const [pr, setPr] = useState<Priority>("equilibrado");
-  const [done, setDone] = useState(false);
-  const value = budget.trim() ? Number(budget.replace(/\./g, "").replace(",", ".")) : Infinity;
-  const recs = done && value > 0 ? recommend(iphones, value, pr) : [];
-  return (
-    <section aria-labelledby="advisor" className="mt-10 rounded-3xl bg-card p-6">
-      <h2 id="advisor" className="text-2xl font-semibold">O que é mais importante para você no celular?</h2>
-      <div className="mt-4 flex flex-wrap gap-2" role="radiogroup" aria-label="Prioridade">
-        {PRIORITIES.map((o) => (
-          <button key={o.value} type="button" role="radio" aria-checked={pr === o.value} onClick={() => { setPr(o.value); setDone(false); }}
-            className={`rounded-full px-4 py-2 text-sm transition-colors ${pr === o.value ? "bg-gold font-semibold text-primary-foreground" : "hairline text-foreground"}`}>
-            {o.label}
-          </button>
-        ))}
-      </div>
-      <form className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-end" onSubmit={(e) => { e.preventDefault(); setDone(true); }}>
-        <label className="flex-1 text-sm text-muted-foreground">Quanto você quer gastar, no máximo? (opcional)
-          <input inputMode="decimal" value={budget} onChange={(e) => { setBudget(e.target.value); setDone(false); }} placeholder="Ex.: 5000"
-            className="mt-1 w-full rounded-full border border-border bg-background px-4 py-2.5 text-base text-foreground" />
-        </label>
-        <button type="submit" className="rounded-full bg-gold px-6 py-3 text-sm font-semibold text-primary-foreground">Encontrar meu iPhone</button>
-      </form>
-      {done && (recs.length ? (
-        <div className="mt-6 space-y-3">
-          {recs.map((p) => (
-            <div key={p.id} className="flex flex-col gap-3 rounded-2xl hairline p-4 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex items-center gap-3">
-                {p.imageUrls[0] && <img src={p.imageUrls[0]} alt="" className="h-14 w-14 shrink-0 rounded-xl bg-showcase object-contain p-1" />}
-                <div>
-                  <p className="font-semibold">{p.name} {p.storage} <span className="text-primary">{formatPrice(p.price)}</span></p>
-                  <p className="text-sm text-muted-foreground">{reason(specFor(p.name)!, pr)}</p>
-                </div>
-              </div>
-              <WhatsAppButton variant="outline" message={productMessage(p)} className="text-xs">{WA_LABEL}</WhatsAppButton>
-            </div>
-          ))}
-          {recs.length >= 2 && (
-            <button type="button" onClick={() => { onCompare(recs.map((r) => r.id)); window.scrollTo({ top: 0, behavior: "smooth" }); }} className="text-sm text-primary hover:underline">
-              Comparar estes iPhones
-            </button>
-          )}
-          <p className="text-xs text-muted-foreground">Sugestões feitas por regras simples com base nas informações da Apple e no catálogo da loja.</p>
-        </div>
-      ) : (
-        <p className="mt-6 text-sm text-muted-foreground">Nenhum iPhone disponível dentro desse valor. Fale com a loja pelo WhatsApp para outras opções.</p>
-      ))}
-    </section>
   );
 }

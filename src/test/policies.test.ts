@@ -3,9 +3,9 @@ import { paymentLine, warrantyFor } from "@/lib/policies";
 import { productJsonLd } from "@/lib/seo";
 
 describe("garantia e pagamento", () => {
-  it("monta a frase de pagamento com parcelas e desconto no Pix", () => {
-    expect(paymentLine(["Cartão", "Pix", "Dinheiro"], 21)).toBe("Cartão em até 21x, Pix com desconto ou dinheiro");
-    expect(paymentLine(["Pix"], 21)).toBe("Pix com desconto");
+  it("monta a frase de pagamento com parcelas e desconto à vista", () => {
+    expect(paymentLine(["Cartão", "Pix", "Dinheiro"], 21)).toBe("Cartão em até 21x, Pix ou dinheiro, com 10% de desconto à vista");
+    expect(paymentLine(["Pix"], 21)).toBe("Pix, com 10% de desconto à vista");
     expect(paymentLine([], 21)).toBe("");
   });
 

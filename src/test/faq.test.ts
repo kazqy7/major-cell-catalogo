@@ -12,7 +12,7 @@ describe("perguntas frequentes da loja", () => {
     expect(text).toContain(STORE.address);
     expect(text).toContain(hourLines()[0]!.time);
     expect(text).toContain("1 ano de garantia Apple");
-    expect(text).toContain("Pix com desconto");
+    expect(text).toContain("10% de desconto à vista");
   });
 
   it("gera uma pergunta no schema para cada item visível", () => {

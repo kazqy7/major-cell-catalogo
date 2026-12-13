@@ -41,7 +41,7 @@ export function TrustStrip() {
         /cart/i.test(card) && INSTALLMENTS.maxInstallments > 1
           ? `${card} em até ${INSTALLMENTS.maxInstallments}x`
           : card,
-      detail: pay.length ? join(pay, " ou ") : "Formas de pagamento",
+      detail: [pay.length ? join(pay, " ou ") : "", POLICIES.cashDiscount].filter(Boolean).join(", ") || "Formas de pagamento",
     });
   items.push({
     icon: RefreshCw,

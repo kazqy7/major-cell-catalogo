@@ -9,24 +9,30 @@ export type IphoneSpec = {
   cameras: string;
   cameraTier: number; // 1 dual 12MP … 5 triple 48MP
   videoHours: number; // Apple: max video playback
+  port: string;
+  water: string;
 };
 
 export const IPHONE_SPECS: Record<string, IphoneSpec> = {
-  "iphone 13": { screen: '6,1" Super Retina XDR', screenIn: 6.1, refresh: "60 Hz", chip: "A15 Bionic", chipGen: 15, cameras: "Dupla 12 MP (grande-angular e ultra-angular)", cameraTier: 1, videoHours: 19 },
-  "iphone 13 pro max": { screen: '6,7" Super Retina XDR com ProMotion', screenIn: 6.7, refresh: "até 120 Hz", chip: "A15 Bionic (GPU 5 núcleos)", chipGen: 15.5, cameras: "Tripla 12 MP com teleobjetiva 3x", cameraTier: 2, videoHours: 28 },
-  "iphone 14": { screen: '6,1" Super Retina XDR', screenIn: 6.1, refresh: "60 Hz", chip: "A15 Bionic (GPU 5 núcleos)", chipGen: 15.5, cameras: "Dupla 12 MP (principal e ultra-angular)", cameraTier: 1, videoHours: 20 },
-  "iphone 14 pro max": { screen: '6,7" Super Retina XDR com ProMotion', screenIn: 6.7, refresh: "até 120 Hz", chip: "A16 Bionic", chipGen: 16, cameras: "Tripla: principal 48 MP, ultra-angular 12 MP, teleobjetiva 3x", cameraTier: 3, videoHours: 29 },
-  "iphone 15": { screen: '6,1" Super Retina XDR', screenIn: 6.1, refresh: "60 Hz", chip: "A16 Bionic", chipGen: 16, cameras: "Dupla: principal 48 MP e ultra-angular 12 MP", cameraTier: 2, videoHours: 20 },
-  "iphone 15 pro max": { screen: '6,7" Super Retina XDR com ProMotion', screenIn: 6.7, refresh: "até 120 Hz", chip: "A17 Pro", chipGen: 17, cameras: "Tripla: principal 48 MP, ultra-angular 12 MP, teleobjetiva 5x", cameraTier: 4, videoHours: 29 },
-  "iphone 16": { screen: '6,1" Super Retina XDR', screenIn: 6.1, refresh: "60 Hz", chip: "A18", chipGen: 18, cameras: "Dupla: Fusion 48 MP e ultra-angular 12 MP", cameraTier: 2, videoHours: 22 },
-  "iphone 16 pro max": { screen: '6,9" Super Retina XDR com ProMotion', screenIn: 6.9, refresh: "até 120 Hz", chip: "A18 Pro", chipGen: 18.5, cameras: "Tripla: Fusion 48 MP, ultra-angular 48 MP, teleobjetiva 5x", cameraTier: 5, videoHours: 33 },
-  "iphone 17": { screen: '6,3" Super Retina XDR com ProMotion', screenIn: 6.3, refresh: "até 120 Hz", chip: "A19", chipGen: 19, cameras: "Dupla: Fusion 48 MP e ultra-angular 48 MP", cameraTier: 3, videoHours: 30 },
-  "iphone 17 pro": { screen: '6,3" Super Retina XDR com ProMotion', screenIn: 6.3, refresh: "até 120 Hz", chip: "A19 Pro", chipGen: 19.5, cameras: "Tripla 48 MP com teleobjetiva 4x", cameraTier: 5, videoHours: 31 },
-  "iphone 17 pro max": { screen: '6,9" Super Retina XDR com ProMotion', screenIn: 6.9, refresh: "até 120 Hz", chip: "A19 Pro", chipGen: 19.5, cameras: "Tripla 48 MP com teleobjetiva 4x", cameraTier: 5, videoHours: 37 },
+  "iphone xr": { screen: '6,1" Liquid Retina (LCD)', screenIn: 6.1, refresh: "60 Hz", chip: "A12 Bionic", chipGen: 12, cameras: "Uma câmera de 12 MP", cameraTier: 0, videoHours: 16, port: "Lightning", water: "IP67" },
+  "iphone 11": { screen: '6,1" Liquid Retina (LCD)', screenIn: 6.1, refresh: "60 Hz", chip: "A13 Bionic", chipGen: 13, cameras: "Dupla 12 MP (grande-angular e ultra-angular)", cameraTier: 1, videoHours: 17, port: "Lightning", water: "IP68" },
+  "iphone 13": { screen: '6,1" Super Retina XDR', screenIn: 6.1, refresh: "60 Hz", chip: "A15 Bionic", chipGen: 15, cameras: "Dupla 12 MP (grande-angular e ultra-angular)", cameraTier: 1, videoHours: 19, port: "Lightning", water: "IP68" },
+  "iphone 13 pro max": { screen: '6,7" Super Retina XDR com ProMotion', screenIn: 6.7, refresh: "até 120 Hz", chip: "A15 Bionic (GPU 5 núcleos)", chipGen: 15.5, cameras: "Tripla 12 MP com teleobjetiva 3x", cameraTier: 2, videoHours: 28, port: "Lightning", water: "IP68" },
+  "iphone 14": { screen: '6,1" Super Retina XDR', screenIn: 6.1, refresh: "60 Hz", chip: "A15 Bionic (GPU 5 núcleos)", chipGen: 15.5, cameras: "Dupla 12 MP (principal e ultra-angular)", cameraTier: 1, videoHours: 20, port: "Lightning", water: "IP68" },
+  "iphone 14 pro max": { screen: '6,7" Super Retina XDR com ProMotion', screenIn: 6.7, refresh: "até 120 Hz", chip: "A16 Bionic", chipGen: 16, cameras: "Tripla: principal 48 MP, ultra-angular 12 MP, teleobjetiva 3x", cameraTier: 3, videoHours: 29, port: "Lightning", water: "IP68" },
+  "iphone 15": { screen: '6,1" Super Retina XDR', screenIn: 6.1, refresh: "60 Hz", chip: "A16 Bionic", chipGen: 16, cameras: "Dupla: principal 48 MP e ultra-angular 12 MP", cameraTier: 2, videoHours: 20, port: "USB-C", water: "IP68" },
+  "iphone 15 pro max": { screen: '6,7" Super Retina XDR com ProMotion', screenIn: 6.7, refresh: "até 120 Hz", chip: "A17 Pro", chipGen: 17, cameras: "Tripla: principal 48 MP, ultra-angular 12 MP, teleobjetiva 5x", cameraTier: 4, videoHours: 29, port: "USB-C", water: "IP68" },
+  "iphone 16": { screen: '6,1" Super Retina XDR', screenIn: 6.1, refresh: "60 Hz", chip: "A18", chipGen: 18, cameras: "Dupla: Fusion 48 MP e ultra-angular 12 MP", cameraTier: 2, videoHours: 22, port: "USB-C", water: "IP68" },
+  "iphone 16 pro max": { screen: '6,9" Super Retina XDR com ProMotion', screenIn: 6.9, refresh: "até 120 Hz", chip: "A18 Pro", chipGen: 18.5, cameras: "Tripla: Fusion 48 MP, ultra-angular 48 MP, teleobjetiva 5x", cameraTier: 5, videoHours: 33, port: "USB-C", water: "IP68" },
+  "iphone 17": { screen: '6,3" Super Retina XDR com ProMotion', screenIn: 6.3, refresh: "até 120 Hz", chip: "A19", chipGen: 19, cameras: "Dupla: Fusion 48 MP e ultra-angular 48 MP", cameraTier: 3, videoHours: 30, port: "USB-C", water: "IP68" },
+  "iphone 17 pro": { screen: '6,3" Super Retina XDR com ProMotion', screenIn: 6.3, refresh: "até 120 Hz", chip: "A19 Pro", chipGen: 19.5, cameras: "Tripla 48 MP com teleobjetiva 4x", cameraTier: 5, videoHours: 31, port: "USB-C", water: "IP68" },
+  "iphone 17 pro max": { screen: '6,9" Super Retina XDR com ProMotion', screenIn: 6.9, refresh: "até 120 Hz", chip: "A19 Pro", chipGen: 19.5, cameras: "Tripla 48 MP com teleobjetiva 4x", cameraTier: 5, videoHours: 37, port: "USB-C", water: "IP68" },
+  "iphone 18 pro": { screen: '6,3" Super Retina XDR com ProMotion', screenIn: 6.3, refresh: "até 120 Hz", chip: "A20 Pro", chipGen: 20.5, cameras: "Tripla 48 MP, principal com abertura variável", cameraTier: 6, videoHours: 34, port: "USB-C", water: "IP68" },
+  "iphone 18 pro max": { screen: '6,9" Super Retina XDR com ProMotion', screenIn: 6.9, refresh: "até 120 Hz", chip: "A20 Pro", chipGen: 20.5, cameras: "Tripla 48 MP com zoom de até 8x", cameraTier: 6, videoHours: 43, port: "USB-C", water: "IP68" },
 };
 
 export function specFor(name: string): IphoneSpec | null {
-  const m = name.toLowerCase().match(/iphone\s+\d+(\s+pro)?(\s+max)?/);
+  const m = name.toLowerCase().match(/iphone\s+(?:\d+|xr)(\s+pro)?(\s+max)?/);
   return m ? IPHONE_SPECS[m[0].replace(/\s+/g, " ").trim()] ?? null : null;
 }
 

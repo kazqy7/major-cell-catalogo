@@ -1,17 +1,21 @@
 import { useEffect, useState } from "react";
 
 /**
- * Imagem que troca sem piscar: ao mudar o src, continua mostrando a foto atual
- * e só troca quando a nova já terminou de carregar. Se a nova já está no cache, troca na hora.
+ * Imagem que troca suavemente, como na Apple: ao mudar o src, espera a nova carregar
+ * e faz a foto antiga sumir aos poucos por cima da nova. As duas ficam na mesma célula
+ * da grade, então não precisa de contêiner com position relative.
  */
-export function SwapImage({ src, ...rest }: React.ImgHTMLAttributes<HTMLImageElement> & { src: string }) {
+export function SwapImage({ src, className = "", ...rest }: React.ImgHTMLAttributes<HTMLImageElement> & { src: string }) {
   const [shown, setShown] = useState(src);
+  const [prev, setPrev] = useState<string | null>(null);
   useEffect(() => {
     if (src === shown) return;
     const img = new Image();
     let cancelled = false;
     const done = () => {
-      if (!cancelled) setShown(src);
+      if (cancelled) return;
+      setPrev(shown);
+      setShown(src);
     };
     img.onload = done;
     img.onerror = done;
@@ -21,5 +25,18 @@ export function SwapImage({ src, ...rest }: React.ImgHTMLAttributes<HTMLImageEle
       cancelled = true;
     };
   }, [src, shown]);
-  return <img {...rest} src={shown} />;
+  return (
+    <span className="grid h-full w-full place-items-center">
+      <img {...rest} src={shown} key={shown} className={`[grid-area:1/1] ${prev ? "swap-in" : ""} ${className}`} />
+      {prev && (
+        <img
+          src={prev}
+          alt=""
+          aria-hidden="true"
+          onAnimationEnd={() => setPrev(null)}
+          className={`swap-out pointer-events-none [grid-area:1/1] ${className}`}
+        />
+      )}
+    </span>
+  );
 }

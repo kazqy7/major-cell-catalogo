@@ -45,7 +45,9 @@ export const POLICIES = {
   warrantyMonths: { iphone_novo: 12, iphone_seminovo: 3, xiaomi: 6 },
   payments: ["Cartão", "Pix", "Dinheiro"],
   /** Texto junto do Pix. Ex.: "com desconto" ou "com 5% de desconto". Vazio não aparece. */
-  pixNote: "com desconto",
+  pixNote: "",
+  /** Desconto para pagamento à vista. Vazio não aparece. */
+  cashDiscount: "10% de desconto à vista",
   company: { legalName: "", cnpj: "" },
 };
 
