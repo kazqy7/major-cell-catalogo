@@ -279,3 +279,8 @@ article a[href*="wa.me"] svg { display: inline; vertical-align: middle; }
 @media (prefers-reduced-motion: reduce) {
   .swap-in, .swap-out { animation-duration: 1ms; }
 }
+
+/* Altura do menu do topo (h-14, ou h-16/sm:h-20 com enfeite de data) + 1px da borda; usada por barras presas logo abaixo dele. */
+:root { --header-h: 57px; }
+:root:has(header[data-holiday]) { --header-h: 65px; }
+@media (min-width: 640px) { :root:has(header[data-holiday]) { --header-h: 81px; } }

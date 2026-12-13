@@ -1,6 +1,6 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Link, useNavigate, useSearch } from "@tanstack/react-router";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { ChevronDown, X } from "lucide-react";
 import { appleSpec, inches, lensCount, videoHours, type AppleSpec } from "@/lib/apple-compare";
 import { AiArt, BatteryArt, CamerasArt, ChargingArt, ChipArt, DesignArt, FrontCameraArt, PortArt, SafetyArt, ScreenArt, WaterArt } from "@/components/SpecArt";
@@ -50,6 +50,8 @@ export function CompareTable() {
   const fromUrl = (search.ids ?? "").split(",").filter((id) => iphones.some((p) => p.id === id)).slice(0, 3);
   const ids = fromUrl.length ? fromUrl : fallback;
   const selected = ids.map((id) => iphones.find((p) => p.id === id)!);
+  // Cor escolhida em cada aparelho (por id); sem escolha, vale a foto principal.
+  const [colorBy, setColorBy] = useState<Record<string, string>>({});
   const setIds = (next: string[]) => navigate({ search: next.length ? { ids: next.join(",") } : {}, replace: true });
 
   const items = selected.flatMap((p) => { const spec = specFor(p.name); return spec ? [{ p, name: p.name, price: p.price, spec }] : []; });
@@ -86,20 +88,38 @@ export function CompareTable() {
                   </button>
                 )}
               </div>
-              {p && (
+              {p && (() => {
+                const colors = parsePhotoColors(p.photo_colors);
+                // Sem escolha, marca a cor da foto principal (se ela for de alguma cor da lista).
+                const color = colors.find((c) => c.name === colorBy[p.id]) ?? colors.find((c) => c.images.includes(p.imageUrls[0] ?? ""));
+                const photo = colorBy[p.id] ? color?.images[0] : p.imageUrls[0] ?? color?.images[0];
+                return (
                 <div className="mt-6 flex flex-1 flex-col items-center text-center">
                   <div className="aspect-square w-full max-w-[220px] overflow-hidden rounded-3xl bg-showcase p-4">
-                    {p.imageUrls[0] && <img src={p.imageUrls[0]} alt={p.name} width={300} height={300} className="h-full w-full object-contain" />}
+                    {photo && <img src={photo} alt={color ? `${p.name} ${color.name}` : p.name} width={300} height={300} className="h-full w-full object-contain" />}
                   </div>
                   <p className="mt-4 text-sm text-primary">{conditionLabel(p.category)}</p>
                   <Link to="/produto/$id" params={{ id: p.id }} className="mt-1 text-lg font-semibold leading-tight hover:text-primary sm:text-2xl">{p.name}</Link>
                   {p.storage && <p className="text-sm text-muted-foreground">{p.storage}</p>}
-                  {parsePhotoColors(p.photo_colors).length > 1 && (
-                    <span className="mt-3 flex flex-wrap justify-center gap-1.5" aria-label="Cores">
-                      {parsePhotoColors(p.photo_colors).map((c) => (
-                        <span key={c.name} title={c.name} className="h-3 w-3 rounded-full border border-white/20" style={{ backgroundColor: c.hex ?? "var(--muted)" }} />
-                      ))}
-                    </span>
+                  {colors.length > 1 && (
+                    <>
+                      <span className="mt-2 flex flex-wrap justify-center" role="radiogroup" aria-label={`Cores do ${p.name}`}>
+                        {colors.map((c) => {
+                          const active = c.name === color?.name;
+                          return (
+                            // Área de toque de 32px; a bolinha visível continua pequena, como na Apple.
+                            <button key={c.name} type="button" role="radio" aria-checked={active} aria-label={c.name} title={c.name}
+                              onClick={() => setColorBy({ ...colorBy, [p.id]: c.name })}
+                              className="flex h-8 w-8 items-center justify-center">
+                              <span className={`flex h-[18px] w-[18px] items-center justify-center rounded-full ring-1 transition ${active ? "ring-primary" : "ring-transparent hover:ring-border"}`}>
+                                <span className="h-3 w-3 rounded-full border border-white/20" style={{ backgroundColor: c.hex ?? "var(--muted)" }} />
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </span>
+                      {color && <p className="text-xs text-muted-foreground">{color.name}</p>}
+                    </>
                   )}
                   <p className="mt-5 text-lg font-semibold sm:text-2xl">{formatPrice(p.price) ?? "Consulte"}</p>
                   {simulate(p.price, INSTALLMENTS.maxInstallments) && (
@@ -108,9 +128,10 @@ export function CompareTable() {
                     </p>
                   )}
                   {p.price != null && POLICIES.cashDiscount && <p className="mt-1 text-xs text-primary sm:text-sm">{POLICIES.cashDiscount}</p>}
-                  <WhatsAppButton message={productMessage(p)} className="mt-6 w-full text-xs sm:text-sm">Consultar</WhatsAppButton>
+                  <WhatsAppButton message={productMessage(p, color?.name)} className="mt-6 w-full text-xs sm:text-sm">Consultar</WhatsAppButton>
                 </div>
-              )}
+                );
+              })()}
             </div>
           );
         })}
@@ -118,6 +139,16 @@ export function CompareTable() {
 
       {specs.some(Boolean) && (
         <div className="mt-14">
+          {/* Nomes presos logo abaixo do menu (--header-h, em styles.css) enquanto a ficha rola, para saber qual coluna é qual. */}
+          <div className="sticky top-[var(--header-h)] z-30 -mx-5 border-b border-white/10 bg-background px-5 py-3">
+            <div className="grid grid-cols-2 gap-x-4 sm:grid-cols-3 sm:gap-x-8">
+              {selected.map((p, i) => (
+                <p key={p.id} className={`truncate text-center text-sm font-semibold sm:text-base ${col(i)}`}>
+                  {p.name} <span className="font-normal text-muted-foreground">{p.storage}</span>
+                </p>
+              ))}
+            </div>
+          </div>
           {SECTIONS.map((sec) => {
             const lines = (s: AppleSpec | null) => (s ? [...s[sec.key], ...(sec.extra ? s[sec.extra] : [])] : []);
             const slots = Math.max(...specs.map((s) => lines(s).length));
