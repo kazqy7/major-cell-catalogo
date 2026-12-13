@@ -20,6 +20,7 @@ import { Route as FavoritosRouteImport } from './routes/favoritos'
 import { Route as IphonesNovosRouteImport } from './routes/iphones-novos'
 import { Route as IphonesSeminovosRouteImport } from './routes/iphones-seminovos'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
+import { Route as MudeParaIphoneRouteImport } from './routes/mude-para-iphone'
 import { Route as OfertasRouteImport } from './routes/ofertas'
 import { Route as PresentesDeNatalRouteImport } from './routes/presentes-de-natal'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
@@ -87,6 +88,11 @@ const IphonesSeminovosRoute = IphonesSeminovosRouteImport.update({
 const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
   id: '/llms.txt',
   path: '/llms.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MudeParaIphoneRoute = MudeParaIphoneRouteImport.update({
+  id: '/mude-para-iphone',
+  path: '/mude-para-iphone',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OfertasRoute = OfertasRouteImport.update({
@@ -168,6 +174,7 @@ export interface FileRoutesByFullPath {
   '/iphones-novos': typeof IphonesNovosRoute
   '/iphones-seminovos': typeof IphonesSeminovosRoute
   '/llms.txt': typeof LlmsDottxtRoute
+  '/mude-para-iphone': typeof MudeParaIphoneRoute
   '/ofertas': typeof OfertasRoute
   '/presentes-de-natal': typeof PresentesDeNatalRoute
   '/privacidade': typeof PrivacidadeRoute
@@ -194,6 +201,7 @@ export interface FileRoutesByTo {
   '/iphones-novos': typeof IphonesNovosRoute
   '/iphones-seminovos': typeof IphonesSeminovosRoute
   '/llms.txt': typeof LlmsDottxtRoute
+  '/mude-para-iphone': typeof MudeParaIphoneRoute
   '/ofertas': typeof OfertasRoute
   '/presentes-de-natal': typeof PresentesDeNatalRoute
   '/privacidade': typeof PrivacidadeRoute
@@ -221,6 +229,7 @@ export interface FileRoutesById {
   '/iphones-novos': typeof IphonesNovosRoute
   '/iphones-seminovos': typeof IphonesSeminovosRoute
   '/llms.txt': typeof LlmsDottxtRoute
+  '/mude-para-iphone': typeof MudeParaIphoneRoute
   '/ofertas': typeof OfertasRoute
   '/presentes-de-natal': typeof PresentesDeNatalRoute
   '/privacidade': typeof PrivacidadeRoute
@@ -249,6 +258,7 @@ export interface FileRouteTypes {
     | '/iphones-novos'
     | '/iphones-seminovos'
     | '/llms.txt'
+    | '/mude-para-iphone'
     | '/ofertas'
     | '/presentes-de-natal'
     | '/privacidade'
@@ -275,6 +285,7 @@ export interface FileRouteTypes {
     | '/iphones-novos'
     | '/iphones-seminovos'
     | '/llms.txt'
+    | '/mude-para-iphone'
     | '/ofertas'
     | '/presentes-de-natal'
     | '/privacidade'
@@ -301,6 +312,7 @@ export interface FileRouteTypes {
     | '/iphones-novos'
     | '/iphones-seminovos'
     | '/llms.txt'
+    | '/mude-para-iphone'
     | '/ofertas'
     | '/presentes-de-natal'
     | '/privacidade'
@@ -328,6 +340,7 @@ export interface RootRouteChildren {
   IphonesNovosRoute: typeof IphonesNovosRoute
   IphonesSeminovosRoute: typeof IphonesSeminovosRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
+  MudeParaIphoneRoute: typeof MudeParaIphoneRoute
   OfertasRoute: typeof OfertasRoute
   PresentesDeNatalRoute: typeof PresentesDeNatalRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
@@ -420,6 +433,13 @@ declare module '@tanstack/react-router' {
       path: '/llms.txt'
       fullPath: '/llms.txt'
       preLoaderRoute: typeof LlmsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mude-para-iphone': {
+      id: '/mude-para-iphone'
+      path: '/mude-para-iphone'
+      fullPath: '/mude-para-iphone'
+      preLoaderRoute: typeof MudeParaIphoneRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ofertas': {
@@ -528,6 +548,7 @@ const rootRouteChildren: RootRouteChildren = {
   IphonesNovosRoute: IphonesNovosRoute,
   IphonesSeminovosRoute: IphonesSeminovosRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
+  MudeParaIphoneRoute: MudeParaIphoneRoute,
   OfertasRoute: OfertasRoute,
   PresentesDeNatalRoute: PresentesDeNatalRoute,
   PrivacidadeRoute: PrivacidadeRoute,

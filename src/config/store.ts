@@ -118,3 +118,10 @@ export function whatsappLink(message: string): string | null {
   if (!n) return null;
   return `https://wa.me/${n}?text=${encodeURIComponent(message)}`;
 }
+
+/**
+ * Serviços na hora da compra. CONFIRMAR com a loja: false esconde o texto em todo o site.
+ * dataTransfer: a loja passa contatos, fotos e WhatsApp do celular antigo para o novo.
+ * setupAndFilm: o aparelho sai da loja configurado e com película.
+ */
+export const SERVICES = { dataTransfer: true, setupAndFilm: true };
