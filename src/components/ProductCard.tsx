@@ -47,8 +47,10 @@ export function ProductCard({ p }: { p: ProductWithUrls }) {
   const warm = () => preloadImages(photoColors.flatMap((c) => c.images.slice(0, 2)));
   const wa = whatsappLink(sold ? restockMessage(p) : soon ? comingSoonMessage(p, sel != null ? photoColors[sel]?.name : null) : productMessage(p));
   const waLabel = sold ? "Avise-me quando chegar" : soon ? "Consultar lançamento" : "Consultar no WhatsApp";
+  // O card ocupa 5 linhas da grade da página (subgrid): nome, foto, cores, preço e botões
+  // ficam na mesma altura em todos os cards lado a lado. A grade da página não tem gap vertical; o espaço vem do mb.
   return (
-    <article ref={card} onPointerEnter={warm} onTouchStart={warm} onFocus={warm} className="group relative flex min-w-0 flex-col rounded-2xl bg-card p-3 text-center sm:rounded-3xl sm:p-6 transition-transform duration-500 hover:scale-[1.01]">
+    <article ref={card} onPointerEnter={warm} onTouchStart={warm} onFocus={warm} className="group relative row-span-5 mb-3 grid min-w-0 grid-rows-subgrid content-start rounded-2xl sm:mb-5 bg-card p-3 text-center sm:rounded-3xl sm:p-6 transition-transform duration-500 hover:scale-[1.01]">
       <FavoriteButton id={p.id} name={p.name} className="absolute right-1.5 top-1.5 z-10 sm:right-4 sm:top-4" />
       <Link to="/produto/$id" params={{ id: p.id }} className="block">
         <p className="text-sm font-medium text-primary">{conditionLabel(p.category)}</p>
@@ -74,8 +76,9 @@ export function ProductCard({ p }: { p: ProductWithUrls }) {
         </>
       )}
       </div>
+      <div className="mt-3 flex flex-col items-center gap-1 sm:mt-4">
       {shown.length > 0 && (
-        <div className="mt-3 flex flex-col items-center gap-1 sm:mt-4">
+        <>
           <div className="flex items-center justify-center gap-2" role="radiogroup" aria-label="Cores">
             {shown.map((c, i) => (
               <button
@@ -95,9 +98,10 @@ export function ProductCard({ p }: { p: ProductWithUrls }) {
             )}
           </div>
           <p className="h-4 text-[11px] text-muted-foreground" aria-live="polite">{sel != null ? photoColors[sel]?.name : ""}</p>
-        </div>
+        </>
       )}
-      <p className={`${shown.length ? "mt-2 sm:mt-3" : "mt-3 sm:mt-6"} flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1 text-base font-medium sm:text-lg`}>
+      </div>
+      <p className={`mt-2 sm:mt-3 flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1 text-base font-medium sm:text-lg`}>
         <span className={soon || !price ? "text-sm text-muted-foreground" : undefined}>
           {soon ? "Preço a consultar" : price ?? "Consulte disponibilidade"}
         </span>
@@ -107,7 +111,7 @@ export function ProductCard({ p }: { p: ProductWithUrls }) {
           </span>
         )}
       </p>
-      <div className="mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-center text-[13px] sm:mt-4 sm:gap-y-3 sm:text-sm">
+      <div className="mt-3 flex flex-wrap content-start items-center justify-center gap-x-5 gap-y-2 text-center text-[13px] sm:mt-4 sm:gap-y-3 sm:text-sm">
         <Link to="/produto/$id" params={{ id: p.id }} aria-label={`${hasColors ? "Escolher cor" : "Ver detalhes"}: ${label}`} className="w-full rounded-full bg-gold px-3 py-2 font-semibold text-primary-foreground sm:w-auto sm:px-5">
           {hasColors ? "Escolher cor" : "Ver detalhes"}
         </Link>

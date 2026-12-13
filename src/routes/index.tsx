@@ -154,7 +154,7 @@ function Home() {
           <div className="mt-16">
             <h3 className="text-2xl font-semibold md:text-3xl">Lançamentos iPhone</h3>
             <p className="mt-2 max-w-2xl text-base text-muted-foreground">Apresentados pela Apple em setembro de 2026. Ainda sem estoque na Major Cell — consulte preço e previsão pelo WhatsApp.</p>
-            <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+            <div className="mt-6 grid grid-cols-2 gap-x-3 sm:gap-x-5 lg:grid-cols-3">
               {launches.map((p) => <ProductCard key={p.id} p={p} />)}
             </div>
           </div>
@@ -181,7 +181,7 @@ function Home() {
             </div>
             <Link to="/catalogo" className="hidden items-center gap-1 text-sm text-primary hover:underline sm:inline-flex">Ver tudo <ArrowRight className="h-4 w-4" /></Link>
           </div>
-          <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-x-3 sm:gap-x-5 lg:grid-cols-4">
             {featured.map((p) => <ProductCard key={p.id} p={p} />)}
           </div>
           <Link to="/catalogo" className="mt-6 flex items-center justify-center gap-1 text-sm text-primary sm:hidden">Ver todos os aparelhos <ArrowRight className="h-4 w-4" /></Link>

@@ -115,7 +115,7 @@ export function Catalog({ fixedCategory }: { fixedCategory?: Category | undefine
           {groups(list).map(([g, items]) => (
             <section key={g}>
               <h2 className="mb-6 text-2xl font-semibold md:text-3xl">{g}</h2>
-              <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+              <div className="grid grid-cols-2 gap-x-3 sm:gap-x-5 lg:grid-cols-3">
                 {items.map((p) => <ProductCard key={p.id} p={p} />)}
               </div>
             </section>
@@ -127,7 +127,7 @@ export function Catalog({ fixedCategory }: { fixedCategory?: Category | undefine
         <section id="lancamentos" className="scroll-mt-24 pt-12">
           <h2 className="text-2xl font-semibold md:text-3xl">Lançamentos</h2>
           <p className="mt-2 text-base text-muted-foreground">Modelos anunciados oficialmente, ainda sem estoque na loja. Consulte preço e previsão pelo WhatsApp.</p>
-          <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+          <div className="mt-6 grid grid-cols-2 gap-x-3 sm:gap-x-5 lg:grid-cols-3">
             {soon.map((p) => <ProductCard key={p.id} p={p} />)}
           </div>
         </section>

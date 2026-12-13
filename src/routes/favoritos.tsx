@@ -46,7 +46,7 @@ function List() {
       </div>
     );
   return (
-    <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+    <div className="grid grid-cols-2 gap-x-3 sm:gap-x-5 lg:grid-cols-3">
       {items.map((p) => <ProductCard key={p.id} p={p} />)}
     </div>
   );

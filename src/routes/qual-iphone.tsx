@@ -119,7 +119,7 @@ function Quiz() {
                 : "Veja todos os aparelhos da loja."}
           </p>
           {picks.length > 0 && (
-            <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3">
+            <div className="mt-8 grid grid-cols-2 gap-x-3 sm:gap-x-5 md:grid-cols-3">
               {picks.map((p) => <ProductCard key={p.id} p={p} />)}
             </div>
           )}

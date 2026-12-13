@@ -53,7 +53,7 @@ function GiftGuide() {
         <section key={b.id} id={b.id} className="scroll-mt-24 pt-14">
           <h2 className="text-2xl font-semibold md:text-3xl">{b.title}</h2>
           <p className="mt-1 text-muted-foreground">{b.blurb}</p>
-          <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+          <div className="mt-6 grid grid-cols-2 gap-x-3 sm:gap-x-5 lg:grid-cols-3">
             {b.items.map((p) => <ProductCard key={p.id} p={p} />)}
           </div>
         </section>
