@@ -6,13 +6,19 @@ export type Product = Database["public"]["Tables"]["products"]["Row"];
 export type Category = Database["public"]["Enums"]["product_category"];
 export type ProductWithUrls = Product & { imageUrls: string[] };
 
-export const CATEGORIES: { value: Category; label: string; slug: string; blurb: string }[] = [
+export type DeviceCategory = Exclude<Category, "acessorio">;
+export const CATEGORIES: { value: DeviceCategory; label: string; slug: string; blurb: string }[] = [
   { value: "iphone_novo", label: "iPhones novos", slug: "/iphones-novos", blurb: "Lacrados, com garantia e procedência." },
   { value: "iphone_seminovo", label: "iPhones seminovos", slug: "/iphones-seminovos", blurb: "Selecionados e revisados um a um." },
   { value: "xiaomi", label: "Xiaomi", slug: "/xiaomi", blurb: "Tecnologia de ponta com ótimo custo-benefício." },
 ];
 
-export const categoryLabel = (c: Category) => CATEGORIES.find((x) => x.value === c)?.label ?? c;
+/** Acessórios ficam fora de CATEGORIES (vitrine, filtros, menu) até a loja cadastrar os primeiros; o painel usa esta lista. */
+export const ACCESSORY = { value: "acessorio" as Category, label: "Acessórios", slug: "/acessorios", blurb: "Capas, películas, carregadores e fones." };
+export const ALL_CATEGORIES = [...CATEGORIES, ACCESSORY];
+export const isAccessory = (p: Pick<Product, "category">) => p.category === "acessorio";
+
+export const categoryLabel = (c: Category) => ALL_CATEGORIES.find((x) => x.value === c)?.label ?? c;
 export const conditionLabel = (c: Category) =>
   c === "iphone_seminovo" ? "Seminovo" : "Novo";
 
@@ -55,13 +61,14 @@ export const comingSoonQuery = () =>
         .from("products").select("*").eq("status", "em_breve")
         .order("sort_order", { ascending: true });
       if (error) throw error;
-      return withUrls(data ?? []);
+      return withUrls((data ?? []).filter((p) => p.category !== "acessorio"));
     },
   });
 
-export const productsQuery = (opts: { includeSold?: boolean } = {}) =>
+/** accessories: inclui os acessórios; sem ele, só aparelhos (todas as páginas de celular continuam iguais). */
+export const productsQuery = (opts: { includeSold?: boolean; accessories?: boolean } = {}) =>
   queryOptions({
-    queryKey: ["products", opts.includeSold ? "all" : "available"],
+    queryKey: ["products", opts.includeSold ? "all" : "available", opts.accessories ? "com-acessorios" : "aparelhos"],
     queryFn: async () => {
       const supabase = await db();
       let q = supabase
@@ -72,7 +79,8 @@ export const productsQuery = (opts: { includeSold?: boolean } = {}) =>
       if (!opts.includeSold) q = q.eq("status", "disponivel");
       const { data, error } = await q;
       if (error) throw error;
-      return withUrls(data ?? []);
+      // Filtro aqui e não na consulta: assim funciona mesmo antes de "acessorio" existir no banco.
+      return withUrls((data ?? []).filter((p) => opts.accessories || p.category !== "acessorio"));
     },
   });
 

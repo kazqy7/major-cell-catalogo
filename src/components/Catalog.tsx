@@ -9,7 +9,7 @@ const sel =
   "h-11 w-full rounded-full border-0 bg-secondary px-4 text-sm text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-primary";
 
 export function Catalog({ fixedCategory }: { fixedCategory?: Category | undefined }) {
-  const { data } = useSuspenseQuery(productsQuery());
+  const { data } = useSuspenseQuery(productsQuery({ accessories: fixedCategory === "acessorio" }));
   const { data: soonAll } = useSuspenseQuery(comingSoonQuery());
   const soon = soonAll.filter((p) => !fixedCategory || p.category === fixedCategory);
   const [f, setF] = useState<Filters>(() => emptyFilters(fixedCategory ?? ""));

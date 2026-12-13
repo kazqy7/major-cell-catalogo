@@ -146,7 +146,7 @@ export type Database = {
     }
     Enums: {
       app_role: "admin"
-      product_category: "iphone_novo" | "iphone_seminovo" | "xiaomi"
+      product_category: "iphone_novo" | "iphone_seminovo" | "xiaomi" | "acessorio"
       product_status: "disponivel" | "vendido" | "em_breve"
     }
     CompositeTypes: {
@@ -276,7 +276,7 @@ export const Constants = {
   public: {
     Enums: {
       app_role: ["admin"],
-      product_category: ["iphone_novo", "iphone_seminovo", "xiaomi"],
+      product_category: ["iphone_novo", "iphone_seminovo", "xiaomi", "acessorio"],
       product_status: ["disponivel", "vendido", "em_breve"],
     },
   },

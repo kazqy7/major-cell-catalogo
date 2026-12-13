@@ -38,11 +38,13 @@ export const POLICIES = {
     iphone_novo: "1 ano de garantia Apple",
     iphone_seminovo: "90 dias de garantia",
     xiaomi: "6 meses de garantia",
+    /** Vazio: a garantia do acessório não aparece até a loja definir. */
+    acessorio: "",
   },
   /** Android seminovo: 3 meses (ainda não há categoria própria no catálogo). */
   androidSemiWarranty: "3 meses",
   /** Meses de garantia por categoria, para o Google. 0 = não informar. */
-  warrantyMonths: { iphone_novo: 12, iphone_seminovo: 3, xiaomi: 6 },
+  warrantyMonths: { iphone_novo: 12, iphone_seminovo: 3, xiaomi: 6, acessorio: 0 },
   payments: ["Cartão", "Pix", "Dinheiro"],
   /** Texto junto do Pix. Ex.: "com desconto" ou "com 5% de desconto". Vazio não aparece. */
   pixNote: "",

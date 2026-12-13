@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AcessoriosRouteImport } from './routes/acessorios'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AssistenciaRouteImport } from './routes/assistencia'
 import { Route as CatalogoRouteImport } from './routes/catalogo'
@@ -38,6 +39,11 @@ import { Route as ApiPublicProductImagePathRouteImport } from './routes/api/publ
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AcessoriosRoute = AcessoriosRouteImport.update({
+  id: '/acessorios',
+  path: '/acessorios',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminRoute = AdminRouteImport.update({
@@ -164,6 +170,7 @@ const ApiPublicProductImagePathRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/acessorios': typeof AcessoriosRoute
   '/admin': typeof AdminRoute
   '/assistencia': typeof AssistenciaRoute
   '/catalogo': typeof CatalogoRoute
@@ -191,6 +198,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/acessorios': typeof AcessoriosRoute
   '/admin': typeof AdminRoute
   '/assistencia': typeof AssistenciaRoute
   '/catalogo': typeof CatalogoRoute
@@ -219,6 +227,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/acessorios': typeof AcessoriosRoute
   '/admin': typeof AdminRoute
   '/assistencia': typeof AssistenciaRoute
   '/catalogo': typeof CatalogoRoute
@@ -248,6 +257,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/acessorios'
     | '/admin'
     | '/assistencia'
     | '/catalogo'
@@ -275,6 +285,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/acessorios'
     | '/admin'
     | '/assistencia'
     | '/catalogo'
@@ -302,6 +313,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/acessorios'
     | '/admin'
     | '/assistencia'
     | '/catalogo'
@@ -330,6 +342,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AcessoriosRoute: typeof AcessoriosRoute
   AdminRoute: typeof AdminRoute
   AssistenciaRoute: typeof AssistenciaRoute
   CatalogoRoute: typeof CatalogoRoute
@@ -363,6 +376,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/acessorios': {
+      id: '/acessorios'
+      path: '/acessorios'
+      fullPath: '/acessorios'
+      preLoaderRoute: typeof AcessoriosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin': {
@@ -538,6 +558,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AcessoriosRoute: AcessoriosRoute,
   AdminRoute: AdminRoute,
   AssistenciaRoute: AssistenciaRoute,
   CatalogoRoute: CatalogoRoute,

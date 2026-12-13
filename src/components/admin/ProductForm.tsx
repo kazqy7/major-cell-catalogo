@@ -2,7 +2,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { X, ArrowLeft, ArrowRight, Trash2, Upload, Loader2, Plus } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { BUCKET, CATEGORIES, colorImageUrl, parseColors, type Category, type ProductColor, type ProductWithUrls } from "@/lib/products";
+import { ALL_CATEGORIES, BUCKET, colorImageUrl, parseColors, type Category, type ProductColor, type ProductWithUrls } from "@/lib/products";
 
 type Img = { path: string; url: string };
 const inp = "h-11 w-full rounded-xl hairline bg-background px-3 text-sm focus:border-primary focus:outline-none";
@@ -108,7 +108,7 @@ export function ProductForm({ product, onClose, onSaved }: { product: ProductWit
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="space-y-1 text-sm">Categoria
             <select className={inp} value={f.category} onChange={set("category")}>
-              {CATEGORIES.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
+              {ALL_CATEGORIES.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
             </select>
           </label>
           <label className="space-y-1 text-sm">Disponibilidade
@@ -116,7 +116,12 @@ export function ProductForm({ product, onClose, onSaved }: { product: ProductWit
               <option value="disponivel">Disponível</option><option value="vendido">Esgotado / vendido</option><option value="em_breve">Em breve (lançamento)</option>
             </select>
           </label>
-          <label className="space-y-1 text-sm">Nome *<input required className={inp} value={f.name} onChange={set("name")} placeholder="Ex.: iPhone 15" /></label>
+          <label className="space-y-1 text-sm">Nome *<input required className={inp} value={f.name} onChange={set("name")} placeholder={f.category === "acessorio" ? "Ex.: Capa iPhone 15 Pro" : "Ex.: iPhone 15"} /></label>
+          {f.category === "acessorio" && (
+            <p className="text-xs text-muted-foreground sm:col-span-2">
+              Escreva no nome o iPhone que serve (ex.: Película iPhone 15 Pro Max) para aparecer só na página desse modelo. Sem modelo no nome (ex.: Fonte USB-C 20 W), aparece em todos os iPhones.
+            </p>
+          )}
           <label className="space-y-1 text-sm">Modelo<input className={inp} value={f.model} onChange={set("model")} placeholder="Ex.: Pro Max" /></label>
           <label className="space-y-1 text-sm">Marca<input className={inp} value={f.brand} onChange={set("brand")} placeholder="Ex.: Apple" /></label>
           <label className="space-y-1 text-sm">Memória RAM<input className={inp} value={f.ram} onChange={set("ram")} placeholder="Ex.: 8GB (opcional)" /></label>

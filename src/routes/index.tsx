@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { IphoneOrbit } from "@/components/IphoneOrbit";
 import catSemi from "@/assets/cat-seminovo.jpg";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
-import { CATEGORIES, comingSoonQuery, formatPrice, parsePhotoColors, productsQuery, type Category, type ProductWithUrls } from "@/lib/products";
+import { CATEGORIES, comingSoonQuery, formatPrice, parsePhotoColors, productsQuery, type Category, type DeviceCategory, type ProductWithUrls } from "@/lib/products";
 import { ProductCard } from "@/components/ProductCard";
 import { CategoryShowcase, ColorLineup, colorOptions, modelOptions, type ShowcaseCategory } from "@/components/CategoryShowcase";
 import { catalogError } from "@/components/CategoryPage";
@@ -62,7 +62,7 @@ function Home() {
   const newest = (cat: Category, ok: (p: ProductWithUrls) => boolean) => [...data].reverse().find((p) => p.category === cat && ok(p));
   const newestGen = Math.max(0, ...data.filter((p) => p.category === "iphone_novo" && nColors(p) > 1).map(gen));
   const lineup = newest("iphone_novo", (p) => gen(p) === newestGen && nColors(p) >= 3);
-  const optionsFor: Record<Category, ShowcaseCategory["options"]> = {
+  const optionsFor: Record<DeviceCategory, ShowcaseCategory["options"]> = {
     iphone_novo: colorOptions(newest("iphone_novo", (p) => nColors(p) > 1 && gen(p) < newestGen)),
     iphone_seminovo: modelOptions(
       data

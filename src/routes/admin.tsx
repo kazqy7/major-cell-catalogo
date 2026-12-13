@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { Plus, Pencil, Trash2, LogOut, Search, Loader2, Smartphone } from "lucide-react";
 import type { Session } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
-import { CATEGORIES, categoryLabel, formatPrice, productsQuery, type ProductWithUrls } from "@/lib/products";
+import { ALL_CATEGORIES, categoryLabel, formatPrice, productsQuery, type ProductWithUrls } from "@/lib/products";
 import { ProductForm } from "@/components/admin/ProductForm";
 
 export const Route = createFileRoute("/admin")({
@@ -56,7 +56,7 @@ function AdminGate() {
 
 function Dashboard({ email }: { email: string }) {
   const qc = useQueryClient();
-  const { data, isLoading, error } = useQuery(productsQuery({ includeSold: true }));
+  const { data, isLoading, error } = useQuery(productsQuery({ includeSold: true, accessories: true }));
   const [q, setQ] = useState("");
   const [cat, setCat] = useState("");
   const [status, setStatus] = useState("");
@@ -116,7 +116,7 @@ function Dashboard({ email }: { email: string }) {
         </label>
         <select value={cat} onChange={(e) => setCat(e.target.value)} className={sel} aria-label="Categoria">
           <option value="">Todas as categorias</option>
-          {CATEGORIES.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
+          {ALL_CATEGORIES.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
         </select>
         <select value={status} onChange={(e) => setStatus(e.target.value)} className={sel} aria-label="Disponibilidade">
           <option value="">Toda disponibilidade</option>

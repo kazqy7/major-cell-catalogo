@@ -3,12 +3,13 @@ import { swatchTone } from "@/lib/color-swatch";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Smartphone, X } from "lucide-react";
-import { CATEGORIES, colorImageUrl, parseColors, parsePhotoColors, categoryLabel, conditionLabel, formatPrice, productMessage, comingSoonMessage, productQuery, restockMessage, giftMessage } from "@/lib/products";
+import { ALL_CATEGORIES, CATEGORIES, type Category, colorImageUrl, parseColors, parsePhotoColors, categoryLabel, conditionLabel, formatPrice, productMessage, comingSoonMessage, productQuery, restockMessage, giftMessage } from "@/lib/products";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { showNatal } from "@/components/NatalBar";
 import { catalogError } from "@/components/CategoryPage";
 import { FavoriteButton, StockBadge } from "@/components/FavoriteButton";
 import { InstallmentSimulator } from "@/components/InstallmentSimulator";
+import { AccessoryMatch } from "@/components/AccessoryMatch";
 import { SwapImage } from "@/components/SwapImage";
 import { preloadImages, preloadWhenIdle } from "@/lib/preload";
 import { productPhotoUrl } from "@/lib/product-photo";
@@ -16,8 +17,8 @@ import { absUrl, breadcrumbJsonLd, DEFAULT_SHARE_IMAGE, ldScript, productJsonLd 
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
 
 /** Início › Categoria › Aparelho, usado no topo da página e nos dados para o Google. */
-const crumbs = (p: { id: string; name: string; storage: string | null; category: (typeof CATEGORIES)[number]["value"] }) => {
-  const cat = CATEGORIES.find((c) => c.value === p.category);
+const crumbs = (p: { id: string; name: string; storage: string | null; category: Category }) => {
+  const cat = ALL_CATEGORIES.find((c) => c.value === p.category);
   return [
     { name: "Início", path: "/" },
     cat ? { name: cat.label, path: cat.slug } : { name: "Catálogo", path: "/catalogo" },
@@ -310,6 +311,7 @@ function ProductPage() {
               </Link>
             )}
           </div>
+          {/^iphone/.test(p.category) && <AccessoryMatch iphoneName={p.name} />}
         </div>
       </div>
       {bar && (

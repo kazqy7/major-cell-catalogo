@@ -7,7 +7,7 @@ import { FamilyStrip } from "./FamilyStrip";
 import { BuyExtras } from "./BuyExtras";
 import type { Category } from "@/lib/products";
 
-const CATEGORY_ICONS: Record<Category, string> = {
+const CATEGORY_ICONS: Partial<Record<Category, string>> = {
   iphone_novo: appleIcon,
   iphone_seminovo: appleIcon,
   xiaomi: xiaomiIcon,
