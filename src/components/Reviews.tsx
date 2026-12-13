@@ -36,6 +36,8 @@ function GoogleRating() {
   );
 }
 
+const CARD = "flex w-[82%] shrink-0 snap-start flex-col rounded-2xl bg-card p-5 sm:w-[46%] md:w-[31%]";
+
 export function Reviews() {
   const { data = [], isLoading } = useQuery(reviewsQuery());
   const [open, setOpen] = useState(false);
@@ -59,32 +61,30 @@ export function Reviews() {
           Avaliar a loja
         </button>
       </div>
-      {REVIEWS.length > 0 && (
-        <div className="mt-6 grid gap-5 md:grid-cols-3">
+      {/* Uma fileira que rola para o lado: 1 tela no celular em vez de uma lista longa. */}
+      {(REVIEWS.length > 0 || (!isLoading && count > 0)) && (
+        <div className="-mx-5 mt-6 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-3">
           {REVIEWS.map((r) => (
-            <figure key={r.name} className="border-t border-white/10 pt-5">
+            <figure key={r.name} className={CARD}>
               <Stars value={r.rating} />
-              <blockquote className="mt-3 whitespace-pre-line break-words text-base">{r.text}</blockquote>
-              <figcaption className="mt-3 text-xs text-muted-foreground">{r.name} · Avaliação do Google</figcaption>
+              <blockquote className="mt-3 line-clamp-6 whitespace-pre-line break-words text-base">{r.text}</blockquote>
+              <figcaption className="mt-auto pt-3 text-xs text-muted-foreground">{r.name} · Avaliação do Google</figcaption>
             </figure>
           ))}
-        </div>
-      )}
-      {isLoading || (count === 0 && (GOOGLE_REVIEWS.url || REVIEWS.length > 0)) ? null : count === 0 ? (
-        <div className="mt-6 rounded-3xl bg-card p-8 text-center">
-          <p className="text-muted-foreground">Seja o primeiro a avaliar a Major Cell.</p>
-        </div>
-      ) : (
-        <div className="mt-6 grid gap-5 md:grid-cols-3">
-          {data.slice(0, 12).map((r) => (
-            <figure key={r.id} className="border-t border-white/10 pt-5">
+          {!isLoading && data.slice(0, 8).map((r) => (
+            <figure key={r.id} className={CARD}>
               <Stars value={r.rating} />
-              {r.comment && <blockquote className="mt-3 whitespace-pre-line break-words text-base">{r.comment}</blockquote>}
-              <figcaption className="mt-3 text-xs text-muted-foreground">
+              {r.comment && <blockquote className="mt-3 line-clamp-6 whitespace-pre-line break-words text-base">{r.comment}</blockquote>}
+              <figcaption className="mt-auto pt-3 text-xs text-muted-foreground">
                 {shownName(r.display_name)} · {new Date(r.created_at).toLocaleDateString("pt-BR")}
               </figcaption>
             </figure>
           ))}
+        </div>
+      )}
+      {!isLoading && count === 0 && !GOOGLE_REVIEWS.url && REVIEWS.length === 0 && (
+        <div className="mt-6 rounded-3xl bg-card p-8 text-center">
+          <p className="text-muted-foreground">Seja o primeiro a avaliar a Major Cell.</p>
         </div>
       )}
       {opened && (

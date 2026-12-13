@@ -7,6 +7,8 @@ import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 const ORIGIN = "https://major-cell-catalogo.lovable.app/api/public/product-image/";
 const EXTRA = ["official/g-17pm-cosmicorange-1.jpg", "official/mfr-redmi-note-15-pro-5g.jpg", "official/g-iphone18pro-burgundy.jpg"];
 const OUT = "public/fotos";
+// Fotos com fundo preto trocado por branco à mão (recorte do macOS): não apagar, o script não as refaz se existirem.
+// g-iphone18pro-{black,burgundy,glacier,silver}, g-iphone18promax-size, 3d880d30-e194-4e05-b760-003fbc2134ce.
 
 const res = await fetch(`${process.env.SUPABASE_URL}/rest/v1/products?select=images,photo_colors`, {
   headers: { apikey: process.env.SUPABASE_PUBLISHABLE_KEY },

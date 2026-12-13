@@ -47,10 +47,10 @@ const LAUNCH_IMG = photoUrl("official/g-iphone18pro-burgundy.jpg");
 function Home() {
   const { data } = useSuspenseQuery(productsQuery());
   const { data: launches } = useSuspenseQuery(comingSoonQuery());
-  const iphones = data.filter((p) => p.category !== "xiaomi");
   const hasSemi = data.some((p) => p.category === "iphone_seminovo");
-  // Newest 3 iPhones + newest Xiaomi in stock (catalog is ordered oldest → newest).
-  const featured = [...iphones.slice(-3).reverse(), ...data.filter((p) => p.category === "xiaomi").slice(-1)];
+  // Lançamentos: os 3 iPhones novos mais recentes + o Xiaomi mais novo (catálogo vem do mais antigo ao mais novo).
+  // Só iphone_novo: os seminovos têm ordem 1000 e ocupavam os destaques com XR e 13.
+  const featured = [...data.filter((p) => p.category === "iphone_novo").slice(-3).reverse(), ...data.filter((p) => p.category === "xiaomi").slice(-1)];
   // O iPhone mais novo em estoque abre a página; sem estoque, a foto oficial da categoria.
   const heroProduct = featured.find((p) => p.category !== "xiaomi" && p.imageUrls.length > 0);
   const heroImg = heroProduct?.imageUrls[0] ?? IMGS.iphone_novo;
