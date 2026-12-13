@@ -70,7 +70,8 @@ export function CompareTable() {
         {slots.map((i) => {
           const p = selected[i];
           return (
-            <div key={i} className={`flex flex-col ${col(i)}`}>
+            // Cada coluna usa as mesmas 6 linhas da grade (subgrid): foto, nome, cores, preço e botão ficam na mesma altura em todos os aparelhos.
+            <div key={i} className={`${i === 2 ? "hidden sm:grid" : "grid"} row-span-6 grid-rows-subgrid text-center`}>
               <div className="flex gap-1">
                 <select id={`slot-${i}`} aria-label={`iPhone ${i + 1}`} value={p?.id ?? ""}
                   onChange={(e) => { const n = [...ids]; n[i] = e.target.value; setIds(n.filter(Boolean)); }}
@@ -94,13 +95,16 @@ export function CompareTable() {
                 const color = colors.find((c) => c.name === colorBy[p.id]) ?? colors.find((c) => c.images.includes(p.imageUrls[0] ?? ""));
                 const photo = colorBy[p.id] ? color?.images[0] : p.imageUrls[0] ?? color?.images[0];
                 return (
-                <div className="mt-6 flex flex-1 flex-col items-center text-center">
-                  <div className="aspect-square w-full max-w-[220px] overflow-hidden rounded-3xl bg-showcase p-4">
+                <div className="contents">
+                  <div className="mx-auto mt-6 aspect-square w-full max-w-[220px] overflow-hidden rounded-3xl bg-showcase p-4">
                     {photo && <img src={photo} alt={color ? `${p.name} ${color.name}` : p.name} width={300} height={300} className="h-full w-full object-contain" />}
                   </div>
-                  <p className="mt-4 text-sm text-primary">{conditionLabel(p.category)}</p>
-                  <Link to="/produto/$id" params={{ id: p.id }} className="mt-1 text-lg font-semibold leading-tight hover:text-primary sm:text-2xl">{p.name}</Link>
-                  {p.storage && <p className="text-sm text-muted-foreground">{p.storage}</p>}
+                  <div className="mt-4">
+                    <p className="text-sm text-primary">{conditionLabel(p.category)}</p>
+                    <Link to="/produto/$id" params={{ id: p.id }} className="mt-1 block text-lg font-semibold leading-tight hover:text-primary sm:text-2xl">{p.name}</Link>
+                    {p.storage && <p className="text-sm text-muted-foreground">{p.storage}</p>}
+                  </div>
+                  <div>
                   {colors.length > 1 && (
                     <>
                       <span className="mt-2 flex flex-wrap justify-center" role="radiogroup" aria-label={`Cores do ${p.name}`}>
@@ -121,6 +125,8 @@ export function CompareTable() {
                       {color && <p className="text-xs text-muted-foreground">{color.name}</p>}
                     </>
                   )}
+                  </div>
+                  <div>
                   <p className="mt-5 text-lg font-semibold sm:text-2xl">{formatPrice(p.price) ?? "Consulte"}</p>
                   {simulate(p.price, INSTALLMENTS.maxInstallments) && (
                     <p className="mt-1 text-xs text-muted-foreground sm:text-sm">
@@ -128,7 +134,8 @@ export function CompareTable() {
                     </p>
                   )}
                   {p.price != null && POLICIES.cashDiscount && <p className="mt-1 text-xs text-primary sm:text-sm">{POLICIES.cashDiscount}</p>}
-                  <WhatsAppButton message={productMessage(p, color?.name)} className="mt-6 w-full text-xs sm:text-sm">Consultar</WhatsAppButton>
+                  </div>
+                  <WhatsAppButton message={productMessage(p, color?.name)} className="mt-6 w-full self-start text-xs sm:text-sm">Consultar</WhatsAppButton>
                 </div>
                 );
               })()}
