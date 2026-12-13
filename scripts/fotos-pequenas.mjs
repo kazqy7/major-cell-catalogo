@@ -7,10 +7,9 @@ import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 const ORIGIN = "https://major-cell-catalogo.lovable.app/api/public/product-image/";
 const EXTRA = ["official/g-17pm-cosmicorange-1.jpg", "official/mfr-redmi-note-15-pro-5g.jpg", "official/g-iphone18pro-burgundy.jpg"];
 const OUT = "public/fotos";
-// Fotos com fundo preto trocado por branco à mão (recorte do macOS): não apagar, o script não as refaz se existirem.
-// g-iphone18pro-{black,burgundy,glacier,silver}, g-iphone18promax-size, 3d880d30-e194-4e05-b760-003fbc2134ce.
+// Algumas fotos tiveram o fundo trocado por branco puro à mão (recorte do macOS): o script não refaz arquivo que já existe, não apagar.
 
-const res = await fetch(`${process.env.SUPABASE_URL}/rest/v1/products?select=images,photo_colors`, {
+const res = await fetch(`${process.env.SUPABASE_URL}/rest/v1/products?select=images,photo_colors,colors`, {
   headers: { apikey: process.env.SUPABASE_PUBLISHABLE_KEY },
 });
 if (!res.ok) throw new Error(`Não consegui ler os produtos: ${res.status}`);
@@ -18,6 +17,7 @@ const paths = new Set(EXTRA);
 for (const p of await res.json()) {
   for (const i of p.images ?? []) paths.add(i);
   for (const c of p.photo_colors ?? []) for (const i of c.images ?? []) paths.add(i);
+  for (const c of p.colors ?? []) if (c.image) paths.add(c.image); // fotos das cores em estoque
 }
 
 mkdirSync(OUT, { recursive: true });
