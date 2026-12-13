@@ -19,6 +19,7 @@ export function SiteFooter() {
           <Link to="/iphones-novos" className="block text-muted-foreground hover:text-foreground">iPhones novos</Link>
           <Link to="/iphones-seminovos" className="block text-muted-foreground hover:text-foreground">iPhones seminovos</Link>
           <Link to="/xiaomi" className="block text-muted-foreground hover:text-foreground">Xiaomi</Link>
+          <Link to="/acessorios" className="block text-muted-foreground hover:text-foreground">Acessórios</Link>
           <Link to="/ofertas" className="block text-muted-foreground hover:text-foreground">Ofertas</Link>
           <Link to="/comparar" className="block text-muted-foreground hover:text-foreground">Comparar iPhones</Link>
           <Link to="/favoritos" className="block text-muted-foreground hover:text-foreground">Meus favoritos</Link>

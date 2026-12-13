@@ -20,7 +20,17 @@ export const isAccessory = (p: Pick<Product, "category">) => p.category === "ace
 
 export const categoryLabel = (c: Category) => ALL_CATEGORIES.find((x) => x.value === c)?.label ?? c;
 export const conditionLabel = (c: Category) =>
-  c === "iphone_seminovo" ? "Seminovo" : "Novo";
+  c === "iphone_seminovo" ? "Seminovo" : c === "acessorio" ? "Acessório" : "Novo";
+
+/** Acessórios têm um preço para vários modelos: o site mostra "a partir de". */
+export const priceText = (p: Pick<Product, "category" | "price">) => {
+  const v = formatPrice(p.price);
+  return v && p.category === "acessorio" ? `a partir de ${v}` : v;
+};
+
+/** Mensagem do WhatsApp de um acessório, com o modelo de iPhone que o cliente escolheu. */
+export const accessoryMessage = (p: Pick<Product, "name" | "price" | "category">, iphone: string) =>
+  `Olá, Major Cell! Quero a ${p.name} para o ${iphone}${p.price != null ? ` (${priceText(p)})` : ""}. Tem disponível?`;
 
 export const formatPrice = (p: number | null) =>
   p == null ? null : p.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });

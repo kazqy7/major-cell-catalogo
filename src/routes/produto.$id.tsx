@@ -3,13 +3,14 @@ import { swatchTone } from "@/lib/color-swatch";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Smartphone, X } from "lucide-react";
-import { ALL_CATEGORIES, CATEGORIES, type Category, colorImageUrl, parseColors, parsePhotoColors, categoryLabel, conditionLabel, formatPrice, productMessage, comingSoonMessage, productQuery, restockMessage, giftMessage } from "@/lib/products";
+import { ALL_CATEGORIES, CATEGORIES, type Category, accessoryMessage, priceText, colorImageUrl, parseColors, parsePhotoColors, categoryLabel, conditionLabel, formatPrice, productMessage, comingSoonMessage, productQuery, restockMessage, giftMessage } from "@/lib/products";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { showNatal } from "@/components/NatalBar";
 import { catalogError } from "@/components/CategoryPage";
 import { FavoriteButton, StockBadge } from "@/components/FavoriteButton";
 import { InstallmentSimulator } from "@/components/InstallmentSimulator";
 import { AccessoryMatch } from "@/components/AccessoryMatch";
+import { TRADE_MODELS } from "@/lib/trade-in";
 import { SwapImage } from "@/components/SwapImage";
 import { preloadImages, preloadWhenIdle } from "@/lib/preload";
 import { productPhotoUrl } from "@/lib/product-photo";
@@ -28,6 +29,9 @@ const crumbs = (p: { id: string; name: string; storage: string | null; category:
 import { paymentLine, warrantyFor } from "@/lib/policies";
 
 export const Route = createFileRoute("/produto/$id")({
+  // modelo: iPhone já escolhido para um acessório (vem do bloco "Combina com seu iPhone").
+  validateSearch: (s: Record<string, unknown>): { modelo?: string } =>
+    typeof s["modelo"] === "string" && s["modelo"] ? { modelo: s["modelo"] } : {},
   loader: async ({ context, params }) => {
     const p = await context.queryClient.ensureQueryData(productQuery(params.id));
     if (!p) throw notFound();
@@ -39,8 +43,9 @@ export const Route = createFileRoute("/produto/$id")({
     const model = p.model && !p.name.includes(p.model) ? ` ${p.model}` : "";
     const t = `${p.name}${model}${p.storage ? " " + p.storage : ""} | Major Cell`;
     const price = formatPrice(p.price);
-    const kind = p.category === "iphone_seminovo" ? "seminovo revisado" : "novo";
-    const d = `${p.name}${p.storage ? " " + p.storage : ""}, ${kind}${price ? `, por ${price}` : ""} na Major Cell, em Montes Claros. Fotos, detalhes e atendimento pelo WhatsApp.`;
+    const acc = p.category === "acessorio";
+    const kind = acc ? "para todos os iPhones" : p.category === "iphone_seminovo" ? "seminovo revisado" : "novo";
+    const d = `${p.name}${p.storage ? " " + p.storage : ""}, ${kind}${price ? `, ${acc ? "a partir de" : "por"} ${price}` : ""} na Major Cell, em Montes Claros. Fotos, detalhes e atendimento pelo WhatsApp.`;
     const image = p.images[0] ? productPhotoUrl(p.images[0]) : DEFAULT_SHARE_IMAGE; // prévia do WhatsApp: JPG original
     return {
       meta: [
@@ -80,6 +85,8 @@ function Row({ k, v }: { k: string; v?: string | null }) {
 function ProductPage() {
   const { id } = Route.useParams();
   const { data: p } = useSuspenseQuery(productQuery(id));
+  const search = Route.useSearch();
+  const [modelo, setModelo] = useState(search.modelo ?? "");
   const [idx, setIdx] = useState(0);
   const [chosen, setChosen] = useState<string | null>(null);
   const [photoColorName, setPhotoColorName] = useState<string | null>(null);
@@ -140,11 +147,13 @@ function ProductPage() {
   const mainImg = gallery[safeIdx];
   const colorName = chosenColor?.name ?? photoColor?.name;
   const anyAvailable = colors.some((c) => c.available);
-  const price = formatPrice(p.price);
+  const acc = p.category === "acessorio";
+  const price = priceText(p);
   const soon = p.status === "em_breve";
   const sold = p.status !== "disponivel" && !soon;
   const needsColor = !sold && !soon && colors.length > 0 && anyAvailable && !chosenColor;
-  const barMessage = soon ? comingSoonMessage(p, photoColor?.name) : sold || (colors.length > 0 && !anyAvailable) ? restockMessage(p) : productMessage(p, colorName);
+  const needsModel = acc && !sold && !soon && !modelo;
+  const barMessage = acc && modelo ? accessoryMessage(p, modelo) : soon ? comingSoonMessage(p, photoColor?.name) : sold || (colors.length > 0 && !anyAvailable) ? restockMessage(p) : productMessage(p, colorName);
   return (
     <div className="mx-auto max-w-6xl px-5 py-8 md:py-12">
       <Breadcrumb>
@@ -205,7 +214,24 @@ function ProductPage() {
           <div className="mt-3"><StockBadge status={p.status} /></div>
           {sold && <p className="mt-2 text-sm font-semibold text-destructive">Este aparelho está esgotado.</p>}
           {soon && <p className="mt-2 text-sm text-muted-foreground">Lançamento oficial da Apple. Ainda não está em estoque na Major Cell; preço e disponibilidade serão informados pelo WhatsApp.</p>}
-          {!sold && !soon && <InstallmentSimulator price={p.price} />}
+          {!sold && !soon && !acc && <InstallmentSimulator price={p.price} />}
+          {acc && (
+            <section id="modelo" className="mt-10 scroll-mt-28">
+              <label htmlFor="modelo-iphone" className="text-xl font-semibold">
+                Modelo do iPhone. <span className="text-muted-foreground">{modelo || "Escolha o seu."}</span>
+              </label>
+              <select id="modelo-iphone" value={modelo} onChange={(e) => setModelo(e.target.value)}
+                className="mt-4 h-12 w-full rounded-full border border-border bg-background px-4 text-base text-foreground">
+                <option value="">Escolher modelo</option>
+                {TRADE_MODELS.map((g) => (
+                  <optgroup key={g.gen} label={`iPhone ${g.gen}`}>
+                    {g.models.map((m) => <option key={m} value={m}>{m}</option>)}
+                  </optgroup>
+                ))}
+              </select>
+              <p className="mt-3 text-xs text-muted-foreground">O preço pode variar conforme o modelo. Confirme a disponibilidade pelo WhatsApp.</p>
+            </section>
+          )}
 
           {colors.length > 0 && (
             <section className="mt-14">
@@ -275,7 +301,7 @@ function ProductPage() {
           )}
 
           <section className="mt-14">
-            <Row k="Condição" v={conditionLabel(p.category)} />
+            {!acc && <Row k="Condição" v={conditionLabel(p.category)} />}
             <Row k="Armazenamento" v={p.storage} />
             <Row k="Memória RAM" v={p.ram} />
             {colors.length === 0 && !usePhotoColors && <Row k="Cor" v={p.color} />}
@@ -292,6 +318,12 @@ function ProductPage() {
               <WhatsAppButton message={restockMessage(p)} className="w-full px-6 py-3.5 text-base">
                 Avise-me quando chegar
               </WhatsAppButton>
+            ) : needsModel ? (
+              <button type="button" disabled className="w-full cursor-not-allowed rounded-full bg-secondary px-6 py-3.5 text-base text-muted-foreground">
+                Escolha o modelo do iPhone para consultar
+              </button>
+            ) : acc ? (
+              <WhatsAppButton message={accessoryMessage(p, modelo)} className="w-full px-6 py-3.5 text-base" />
             ) : colors.length > 0 && !chosenColor ? (
               <button type="button" disabled className="w-full cursor-not-allowed rounded-full bg-secondary px-6 py-3.5 text-base text-muted-foreground">
                 Selecione uma cor para consultar
@@ -299,13 +331,13 @@ function ProductPage() {
             ) : (
               <WhatsAppButton message={productMessage(p, chosenColor?.name ?? photoColor?.name)} className="w-full px-6 py-3.5 text-base" />
             )}
-            {!sold && !soon && showNatal() && (
+            {!sold && !soon && !acc && showNatal() && (
               <WhatsAppButton variant="outline" message={giftMessage(p, chosenColor?.name ?? photoColor?.name)} className="mt-3 w-full px-6 py-3 text-base">
                 Quero dar de presente
               </WhatsAppButton>
             )}
             <p className="mt-3 text-center text-xs text-muted-foreground">Atendimento direto com a Major Cell pelo WhatsApp.</p>
-            {p.category !== "xiaomi" && (
+            {/^iphone/.test(p.category) && (
               <Link to="/comparar" search={{ ids: p.id }} className="mt-4 block text-center text-sm text-primary hover:underline">
                 Comparar com outro iPhone
               </Link>
@@ -320,7 +352,9 @@ function ProductPage() {
             <p className="min-w-0 truncate text-sm font-semibold">{p.name}{p.storage ? ` ${p.storage}` : ""}</p>
             <div className="flex shrink-0 items-center gap-3">
               {!soon && price && <span className="hidden text-sm text-muted-foreground sm:inline">{price}</span>}
-              {needsColor ? (
+              {needsModel ? (
+                <a href="#modelo" className="rounded-full bg-gold px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90">Escolher modelo</a>
+              ) : needsColor ? (
                 <a href="#consultar" className="rounded-full bg-gold px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90">Escolher cor</a>
               ) : (
                 <WhatsAppButton message={barMessage} className="px-4 py-2">{sold ? "Avise-me" : "Consultar"}</WhatsAppButton>

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Smartphone, ChevronRight, ChevronLeft } from "lucide-react";
-import { conditionLabel, formatPrice, parseColors, parsePhotoColors, productMessage, comingSoonMessage, restockMessage, type ProductWithUrls } from "@/lib/products";
+import { conditionLabel, formatPrice, priceText, parseColors, parsePhotoColors, productMessage, comingSoonMessage, restockMessage, type ProductWithUrls } from "@/lib/products";
 import { whatsappLink } from "@/config/store";
 import { FavoriteButton, StockBadge } from "./FavoriteButton";
 import { SwapImage } from "./SwapImage";
@@ -10,7 +10,7 @@ import { preloadImages, preloadWhenIdle } from "@/lib/preload";
 export function ProductCard({ p }: { p: ProductWithUrls }) {
   const soon = p.status === "em_breve";
   const sold = p.status !== "disponivel" && !soon;
-  const price = formatPrice(p.price);
+  const price = priceText(p);
   // Nome completo para leitores de tela: os cards têm os mesmos botões, mas cada um leva a um aparelho.
   const label = [p.name, p.storage].filter(Boolean).join(" ");
   const hasColors = parseColors(p.colors).length > 0;
