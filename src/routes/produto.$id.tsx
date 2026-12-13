@@ -11,6 +11,9 @@ import { FavoriteButton, StockBadge } from "@/components/FavoriteButton";
 import { InstallmentSimulator } from "@/components/InstallmentSimulator";
 import { AccessoryMatch } from "@/components/AccessoryMatch";
 import { TRADE_MODELS } from "@/lib/trade-in";
+
+// Modelos na escolha do acessório: do XR para cima (a lista da troca começa no 11).
+const ACCESSORY_MODELS = [...TRADE_MODELS.filter((g) => g.gen !== "SE"), { gen: "XR", models: ["iPhone XR"] }, ...TRADE_MODELS.filter((g) => g.gen === "SE")];
 import { SwapImage } from "@/components/SwapImage";
 import { preloadImages, preloadWhenIdle } from "@/lib/preload";
 import { productPhotoUrl } from "@/lib/product-photo";
@@ -203,7 +206,7 @@ function ProductPage() {
         </div>
         <div>
           <div className="flex items-center justify-between gap-3">
-            <p className="text-sm font-medium text-primary">{conditionLabel(p.category)} · {categoryLabel(p.category)}</p>
+            <p className="text-sm font-medium text-primary">{acc ? categoryLabel(p.category) : `${conditionLabel(p.category)} · ${categoryLabel(p.category)}`}</p>
             <FavoriteButton id={p.id} name={p.name} className="hairline" />
           </div>
           <h1 ref={titleRef} className="mt-2 text-4xl font-semibold tracking-tight md:text-5xl">{p.name}</h1>
@@ -223,7 +226,7 @@ function ProductPage() {
               <select id="modelo-iphone" value={modelo} onChange={(e) => setModelo(e.target.value)}
                 className="mt-4 h-12 w-full rounded-full border border-border bg-background px-4 text-base text-foreground">
                 <option value="">Escolher modelo</option>
-                {TRADE_MODELS.map((g) => (
+                {ACCESSORY_MODELS.map((g) => (
                   <optgroup key={g.gen} label={`iPhone ${g.gen}`}>
                     {g.models.map((m) => <option key={m} value={m}>{m}</option>)}
                   </optgroup>

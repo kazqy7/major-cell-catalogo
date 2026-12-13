@@ -184,8 +184,9 @@ export const productMessage = (
 };
 
 /** Generation (iPhone) or family (Redmi/Xiaomi) used to group the catalog. */
-export function groupKey(p: Pick<Product, "name">): string {
+export function groupKey(p: Pick<Product, "name"> & Partial<Pick<Product, "category">>): string {
   const n = p.name.trim();
+  if (p.category === "acessorio") return /^capa/i.test(n) ? "Capas" : "Outros acessórios";
   const ip = n.match(/^iPhone\s+(\d+)/i);
   if (ip) return `iPhone ${ip[1]}`;
   const rd = n.match(/^(Redmi\s+(?:Note\s+\d+|[A-Z]?\d+[A-Z]?)(?:\s+Pro)?)/i);

@@ -115,7 +115,7 @@ export function ProductCard({ p }: { p: ProductWithUrls }) {
         <Link to="/produto/$id" params={{ id: p.id }} aria-label={`${hasColors ? "Escolher cor" : "Ver detalhes"}: ${label}`} className="w-full rounded-full bg-gold px-3 py-2 font-semibold text-primary-foreground sm:w-auto sm:px-5">
           {hasColors ? "Escolher cor" : "Ver detalhes"}
         </Link>
-        {(sold || soon || !hasColors) && wa && (
+        {(sold || soon || !hasColors) && wa && p.category !== "acessorio" && (
           <a href={wa} target="_blank" rel="noopener noreferrer" aria-label={`${waLabel}: ${label}`} className="inline-flex max-w-full flex-wrap justify-center text-primary hover:underline">
             {waLabel} <ChevronRight className="h-4 w-4" />
           </a>
