@@ -132,6 +132,7 @@ function TradeInPage() {
                   disabled={i > step}
                   onClick={() => go(i)}
                   aria-current={i === step ? "step" : undefined}
+                  aria-label={`Etapa ${i + 1}: ${s}`}
                   className="w-full text-left disabled:cursor-default"
                 >
                   <span className={cn("block h-1.5 rounded-full transition-colors", i <= step ? "bg-primary" : "bg-secondary")} />
