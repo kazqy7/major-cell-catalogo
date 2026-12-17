@@ -33,8 +33,8 @@ export function storeFaq() {
     },
     { q: "Quais são as formas de pagamento?", a: payment && `${payment}.` },
     {
-      q: "Posso dar meu iPhone usado na troca?",
-      a: "Sim. Você informa os dados do aparelho na página Troque seu iPhone e fala com a loja pelo WhatsApp.",
+      q: "Posso dar meu iPhone atual como parte do pagamento?",
+      a: "Sim. Você informa os dados do aparelho na página Upgrade do seu iPhone e fala com a loja pelo WhatsApp.",
     },
   ];
   return items.filter((i) => i.a);

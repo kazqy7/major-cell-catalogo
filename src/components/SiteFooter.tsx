@@ -26,7 +26,7 @@ export function SiteFooter() {
         </div>
         <div className="space-y-2 text-sm">
           <p className="mb-3 text-base font-semibold text-foreground">Loja</p>
-          <Link to="/troca" className="block text-muted-foreground hover:text-foreground">Troque seu iPhone</Link>
+          <Link to="/troca" className="block text-muted-foreground hover:text-foreground">Upgrade do seu iPhone</Link>
           <Link to="/mude-para-iphone" className="block text-muted-foreground hover:text-foreground">Mude para o iPhone</Link>
           <Link to="/assistencia" className="block text-muted-foreground hover:text-foreground">Assistência Técnica</Link>
           <Link to="/sobre" className="block text-muted-foreground hover:text-foreground">Sobre a loja</Link>

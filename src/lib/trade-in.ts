@@ -75,7 +75,7 @@ export function tradeInMessage(t: TradeIn): string {
   const bat = t.battery.trim() ? `${t.battery.replace("%", "").trim()}%` : "Não sei";
   const wanted = t.wanted.trim() ? `${t.wanted.trim()}${t.wantedLink ? ` (${t.wantedLink})` : ""}` : "Ainda não escolhi";
   const lines = [
-    "Olá! Quero solicitar uma avaliação para trocar meu iPhone usado na Major Cell.",
+    "Olá! Quero fazer upgrade e dar meu iPhone seminovo como parte do pagamento na Major Cell.",
     "",
     `Nome: ${v(t.name)}`,
     `Modelo atual: ${v(t.model)}`,
@@ -87,6 +87,6 @@ export function tradeInMessage(t: TradeIn): string {
     `Modelo que desejo comprar: ${wanted}`,
   ];
   if (t.contact.trim()) lines.push(`Melhor contato: ${t.contact.trim()}`);
-  lines.push("", "Gostaria de saber o valor de avaliação e as possibilidades de troca.");
+  lines.push("", "Gostaria de saber o valor de avaliação e as possibilidades de upgrade.");
   return lines.join("\n");
 }

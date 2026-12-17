@@ -45,7 +45,7 @@ export function TrustStrip() {
     });
   items.push({
     icon: RefreshCw,
-    title: "Troque seu iPhone usado",
+    title: "Faça o upgrade do seu iPhone",
     detail: "Mande os dados e receba a avaliação pelo WhatsApp",
     to: "/troca",
   });

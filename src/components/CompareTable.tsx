@@ -14,11 +14,11 @@ import { PageHeader } from "@/components/PageHeader";
 
 
 const COMPARE_FAQ = [
-  { q: "Qual a diferença entre iPhone novo e seminovo?", a: `O novo vem lacrado, com ${POLICIES.warranty.iphone_novo}. O seminovo já foi usado, passa por revisão na loja e tem ${POLICIES.warranty.iphone_seminovo} na Major Cell.` },
+  { q: "Qual a diferença entre iPhone novo e seminovo?", a: `O novo vem lacrado, com ${POLICIES.warranty.iphone_novo}. O seminovo teve um dono antes, passa por revisão na loja e tem ${POLICIES.warranty.iphone_seminovo} na Major Cell.` },
   { q: "Como saber a saúde da bateria de um seminovo?", a: "Ela aparece na página de cada seminovo, em porcentagem. Quanto mais perto de 100%, mais perto da bateria de um aparelho novo." },
   { q: "Posso parcelar?", a: `Sim, no cartão em até ${INSTALLMENTS.maxInstallments}x. O valor de cada parcela aparece abaixo do preço de cada aparelho.` },
-  { q: "Tem desconto para pagar à vista?", a: POLICIES.cashDiscount ? `Sim, ${POLICIES.cashDiscount}.` : "Consulte a loja pelo WhatsApp." },
-  { q: "Posso dar meu iPhone usado como parte do pagamento?", a: "Sim. Na página Troque seu iPhone você conta como está o seu aparelho e a gente responde pelo WhatsApp com as possibilidades de troca." },
+  { q: "Tem condição especial para pagar à vista?", a: POLICIES.cashDiscount ? `Sim, ${POLICIES.cashDiscount}.` : "Consulte a loja pelo WhatsApp." },
+  { q: "Posso dar meu iPhone atual como parte do pagamento?", a: "Sim. Na página Upgrade do seu iPhone você conta como está o seu aparelho e a gente responde pelo WhatsApp com as possibilidades de upgrade." },
   { q: "O que é Apple Intelligence?", a: "É o conjunto de recursos de inteligência artificial da Apple, como a nova Siri, ferramentas de escrita e edição de fotos. Só funciona nos modelos marcados como compatíveis nesta comparação." },
 ];
 

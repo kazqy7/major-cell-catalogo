@@ -14,7 +14,7 @@ const NAV = [
   { to: "/acessorios", label: "Acessórios" },
   { to: "/qual-iphone", label: "Qual iPhone comprar?" },
   { to: "/comparar", label: "Comparar" },
-  { to: "/troca", label: "Troque seu iPhone" },
+  { to: "/troca", label: "Upgrade do seu iPhone" },
   { to: "/mude-para-iphone", label: "Mude do Android para o iPhone" },
   { to: "/assistencia", label: "Assistência Técnica" },
   { to: "/dicas", label: "Dicas" },

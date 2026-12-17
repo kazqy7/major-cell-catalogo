@@ -20,8 +20,8 @@ import {
   type TradeIn,
 } from "@/lib/trade-in";
 
-const TITLE = "Troque seu iPhone usado | Major Cell";
-const DESC = "Informe os dados do seu iPhone usado e receba pelo WhatsApp uma avaliação para troca na Major Cell.";
+const TITLE = "Upgrade do seu iPhone | Major Cell";
+const DESC = "Informe os dados do seu iPhone seminovo e receba pelo WhatsApp uma avaliação para o upgrade na Major Cell.";
 
 export const Route = createFileRoute("/troca")({
   head: () => ({
@@ -117,8 +117,8 @@ function TradeInPage() {
   return (
     <div className="mx-auto max-w-6xl px-5 pb-20">
       <PageHeader
-        title="Troque seu iPhone usado"
-        subtitle="Conte como está o seu iPhone em quatro passos rápidos. A gente avalia e responde pelo WhatsApp com as possibilidades de troca."
+        title="Faça o upgrade do seu iPhone"
+        subtitle="Conte como está o seu iPhone em quatro passos rápidos. A gente avalia e responde pelo WhatsApp com as possibilidades de upgrade."
       />
 
       <div ref={top} className="mt-8 grid scroll-mt-20 gap-8 lg:grid-cols-[1fr_340px]">

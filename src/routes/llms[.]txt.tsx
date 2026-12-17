@@ -11,7 +11,7 @@ const PAGES = [
   ["iPhones seminovos", "/iphones-seminovos"],
   ["Xiaomi", "/xiaomi"],
   ["Assistência técnica", "/assistencia"],
-  ["Troca de iPhone", "/troca"],
+  ["Upgrade de iPhone (seu aparelho como parte do pagamento)", "/troca"],
   ["Contato", "/contato"],
 ] as const;
 

@@ -28,10 +28,10 @@ export function BuyExtras() {
       <div className="flex flex-col border-t border-white/10 pt-8">
         <h2 className="text-2xl font-semibold md:text-3xl">Feito para durar</h2>
         <p className="mt-3 flex-1 text-base text-muted-foreground">
-          O iPhone recebe atualizações do iOS por vários anos e continua valendo na revenda. Quando quiser trocar, o seu usado entra como parte do pagamento.
+          O iPhone recebe atualizações do iOS por vários anos e continua valendo na revenda. Na hora do upgrade, o seu seminovo entra como parte do pagamento.
         </p>
         <Link to="/troca" className="mt-5 inline-flex items-center gap-1 self-start text-sm text-primary hover:underline">
-          Avaliar meu iPhone usado <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          Avaliar meu iPhone para o upgrade <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
       </div>
     </section>

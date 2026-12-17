@@ -10,7 +10,7 @@ export type DeviceCategory = Exclude<Category, "acessorio">;
 export const CATEGORIES: { value: DeviceCategory; label: string; slug: string; blurb: string }[] = [
   { value: "iphone_novo", label: "iPhones novos", slug: "/iphones-novos", blurb: "Lacrados, com garantia e procedência." },
   { value: "iphone_seminovo", label: "iPhones seminovos", slug: "/iphones-seminovos", blurb: "Selecionados e revisados um a um." },
-  { value: "xiaomi", label: "Xiaomi", slug: "/xiaomi", blurb: "Tecnologia de ponta com ótimo custo-benefício." },
+  { value: "xiaomi", label: "Xiaomi", slug: "/xiaomi", blurb: "Tecnologia de ponta: um investimento que vale cada real." },
 ];
 
 /** Acessórios ficam fora de CATEGORIES (vitrine, filtros, menu) até a loja cadastrar os primeiros; o painel usa esta lista. */

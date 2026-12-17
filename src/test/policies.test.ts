@@ -4,8 +4,8 @@ import { productJsonLd } from "@/lib/seo";
 
 describe("garantia e pagamento", () => {
   it("monta a frase de pagamento com parcelas e desconto à vista", () => {
-    expect(paymentLine(["Cartão", "Pix", "Dinheiro"], 21)).toBe("Cartão em até 21x, Pix ou dinheiro, com 10% de desconto à vista");
-    expect(paymentLine(["Pix"], 21)).toBe("Pix, com 10% de desconto à vista");
+    expect(paymentLine(["Cartão", "Pix", "Dinheiro"], 21)).toBe("Cartão em até 21x, Pix ou dinheiro, com condição especial de 10% off à vista");
+    expect(paymentLine(["Pix"], 21)).toBe("Pix, com condição especial de 10% off à vista");
     expect(paymentLine([], 21)).toBe("");
   });
 

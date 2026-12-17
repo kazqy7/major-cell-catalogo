@@ -49,7 +49,7 @@ export const POLICIES = {
   /** Texto junto do Pix. Ex.: "com desconto" ou "com 5% de desconto". Vazio não aparece. */
   pixNote: "",
   /** Desconto para pagamento à vista. Vazio não aparece. */
-  cashDiscount: "10% de desconto à vista",
+  cashDiscount: "condição especial de 10% off à vista",
   company: { legalName: "", cnpj: "" },
 };
 
