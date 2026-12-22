@@ -1,9 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { Logo } from "./Logo";
 import { WhatsAppButton } from "./WhatsAppButton";
 import { showNatal } from "./NatalBar";
+import { FILM_OFFER } from "@/config/store";
 
 const NAV = [
   { to: "/", label: "Início" },
@@ -75,16 +76,22 @@ export function SiteHeader() {
       {open && (
         <nav id="menu-celular" aria-label="Menu" className="border-t border-white/10 px-5 pb-6 pt-2 xl:hidden">
           {nav.map((n) => (
-            <Link
-              key={n.to}
-              to={n.to}
-              onClick={() => setOpen(false)}
-              className={`block py-3.5 text-lg ${n.to === "/presentes-de-natal" ? "text-gold" : "text-foreground"}`}
-              activeProps={{ className: "text-primary" }}
-              activeOptions={{ exact: true }}
-            >
-              {n.label}
-            </Link>
+            <Fragment key={n.to}>
+              <Link
+                to={n.to}
+                onClick={() => setOpen(false)}
+                className={`block py-3.5 text-lg ${n.to === "/presentes-de-natal" ? "text-gold" : "text-foreground"}`}
+                activeProps={{ className: "text-primary" }}
+                activeOptions={{ exact: true }}
+              >
+                {n.label}
+              </Link>
+              {n.to === "/troca" && FILM_OFFER.price > 0 && (
+                <a href={FILM_OFFER.url} target="_blank" rel="noopener" onClick={() => setOpen(false)} className="block py-3.5 text-lg text-foreground">
+                  Película com 1 ano de garantia
+                </a>
+              )}
+            </Fragment>
           ))}
           <WhatsAppButton className="mt-5 w-full" message="Olá, Major Cell! Gostaria de consultar os aparelhos disponíveis." />
         </nav>

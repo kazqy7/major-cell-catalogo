@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Logo } from "./Logo";
 import { StoreFooterInfo } from "./StoreVisit";
-import { POLICIES, STORE_PLACE } from "@/config/store";
+import { FILM_OFFER, POLICIES, STORE_PLACE } from "@/config/store";
 
 export function SiteFooter() {
   return (
@@ -27,6 +27,9 @@ export function SiteFooter() {
         <div className="space-y-2 text-sm">
           <p className="mb-3 text-base font-semibold text-foreground">Loja</p>
           <Link to="/troca" className="block text-muted-foreground hover:text-foreground">Upgrade do seu iPhone</Link>
+          {FILM_OFFER.price > 0 && (
+            <a href={FILM_OFFER.url} target="_blank" rel="noopener" className="block text-muted-foreground hover:text-foreground">Película com 1 ano de garantia</a>
+          )}
           <Link to="/mude-para-iphone" className="block text-muted-foreground hover:text-foreground">Mude para o iPhone</Link>
           <Link to="/assistencia" className="block text-muted-foreground hover:text-foreground">Assistência Técnica</Link>
           <Link to="/sobre" className="block text-muted-foreground hover:text-foreground">Sobre a loja</Link>

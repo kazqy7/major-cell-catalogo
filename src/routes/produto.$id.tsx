@@ -10,6 +10,7 @@ import { catalogError } from "@/components/CategoryPage";
 import { FavoriteButton, StockBadge } from "@/components/FavoriteButton";
 import { InstallmentSimulator } from "@/components/InstallmentSimulator";
 import { AccessoryMatch } from "@/components/AccessoryMatch";
+import { FilmOffer } from "@/components/FilmOffer";
 import { TRADE_MODELS } from "@/lib/trade-in";
 
 // Modelos na escolha do acessório: do XR para cima (a lista da troca começa no 11).
@@ -346,6 +347,7 @@ function ProductPage() {
               </Link>
             )}
           </div>
+          {!acc && !sold && !soon && <FilmOffer className="mt-14" />}
           {/^iphone/.test(p.category) && <AccessoryMatch iphoneName={p.name} />}
         </div>
       </div>

@@ -127,3 +127,9 @@ export function whatsappLink(message: string): string | null {
  * setupAndFilm: o aparelho sai da loja configurado e com película.
  */
 export const SERVICES = { dataTransfer: true, setupAndFilm: true };
+
+/**
+ * Película com 1 ano de trocas. price em reais; 0 esconde a oferta em todo o site.
+ * Se mudar o preço aqui, mude também no site da garantia.
+ */
+export const FILM_OFFER = { price: 120, url: "https://majorcell-garantia.pages.dev" };

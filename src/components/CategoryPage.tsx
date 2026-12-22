@@ -5,6 +5,7 @@ import { PageHeader } from "./PageHeader";
 import { Catalog, CatalogSkeleton } from "./Catalog";
 import { FamilyStrip } from "./FamilyStrip";
 import { BuyExtras } from "./BuyExtras";
+import { FilmOffer } from "./FilmOffer";
 import type { Category } from "@/lib/products";
 
 const CATEGORY_ICONS: Partial<Record<Category, string>> = {
@@ -19,6 +20,7 @@ export function CategoryPage({ title, subtitle, category }: { title: string; sub
       <PageHeader title={title} subtitle={subtitle} icon={category && CATEGORY_ICONS[category]} />
       {category === "iphone_novo" && <Suspense fallback={null}><FamilyStrip category={category} /></Suspense>}
       <div className="mx-auto max-w-7xl px-5 py-12">
+        {category === "acessorio" && <FilmOffer className="mb-10" />}
         <Suspense fallback={<CatalogSkeleton />}>
           <Catalog fixedCategory={category} />
         </Suspense>

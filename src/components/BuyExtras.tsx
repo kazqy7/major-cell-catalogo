@@ -9,7 +9,7 @@ import { SERVICES } from "@/config/store";
 export function BuyExtras() {
   const done = [
     SERVICES.dataTransfer && "passamos seus contatos, fotos e WhatsApp do celular antigo",
-    SERVICES.setupAndFilm && "configuramos o aparelho e colocamos a película",
+    SERVICES.setupAndFilm && "configuramos o aparelho e colocamos uma película comum",
   ].filter(Boolean) as string[];
 
   return (
